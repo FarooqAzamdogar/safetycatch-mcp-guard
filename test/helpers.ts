@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
 // Test helpers.
@@ -52,7 +52,7 @@ after(() => {
 });
 
 /** Create a temporary folder that is removed when the test file finishes. */
-export function tempDir(prefix = 'ag-agent-test-'): string {
+export function tempDir(prefix = 'safetycatch-agent-test-'): string {
   const dir = mkdtempSync(join(tmpdir(), prefix));
   created.push(dir);
   return dir;
@@ -125,7 +125,7 @@ export async function runCli(argv: readonly string[], options: { stdin?: string;
     cwd: options.cwd ?? tmpdir(),
     interactive: options.interactive ?? false,
     confirm: () => Promise.resolve(options.confirm ?? false),
-    scriptPath: '/opt/actionguard/dist/ag-agent.mjs',
+    scriptPath: '/opt/safetycatch/dist/safetycatch-agent.mjs',
     ...(options.signal !== undefined ? { signal: options.signal } : {}),
   };
   const code = await main(argv, io);
@@ -213,7 +213,7 @@ export interface FakeServer {
 
 /** Write a fake stdio MCP server script and its configuration to a temporary folder. */
 export function fakeServer(config: FakeServerConfig): FakeServer {
-  const dir = tempDir('ag-agent-fake-mcp-');
+  const dir = tempDir('safetycatch-agent-fake-mcp-');
   const script = join(dir, 'server.cjs');
   const cfg = join(dir, 'config.json');
   const log = join(dir, 'received.log');

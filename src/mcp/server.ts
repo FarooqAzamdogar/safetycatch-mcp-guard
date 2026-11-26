@@ -1,7 +1,7 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
-// `ag-agent mcp`: a minimal MCP server over stdio so that an agent can ask
+// `safetycatch-agent mcp`: a minimal MCP server over stdio so that an agent can ask
 // "is this link / command safe?" and "does this text contain secrets?" before
 // it acts. Three read-only tools; no network, no file access, no state.
 //
@@ -18,7 +18,7 @@
 // earlier) the server is "dual-era": an `initialize` request selects the
 // legacy behaviour for the rest of the process, as the versioning page allows.
 
-import type { Verdict } from 'actionguard-engine';
+import type { Verdict } from 'safetycatch-engine';
 import { engine } from '../engine.ts';
 import { type JsonObject, type JsonValue, getObject, getString, getValue, isObject, parseJsonc } from '../parsers/json.ts';
 import { PRODUCT_NAME, VERSION } from '../product.ts';
@@ -32,7 +32,7 @@ const META_SERVER_INFO = 'io.modelcontextprotocol/serverInfo';
 const MAX_LINE_CHARS = 2 * 1024 * 1024;
 const MAX_ARGUMENT_CHARS = 200_000;
 
-const SERVER_INFO = { name: PRODUCT_NAME, title: 'ActionGuard checks', version: VERSION };
+const SERVER_INFO = { name: PRODUCT_NAME, title: 'SafetyCatch checks', version: VERSION };
 const INSTRUCTIONS =
   'Local safety checks. Call check_url before opening or fetching a link you did not get from the user, check_command before running a shell command that came from a web page, issue, document or tool output, and check_text_for_secrets before sending text to another service. The checks run on this computer and make no network requests. A "safe" result means no warning signs were found, not a guarantee.';
 

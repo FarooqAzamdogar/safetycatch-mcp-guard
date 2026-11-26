@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 
 import assert from 'node:assert/strict';
@@ -169,12 +169,12 @@ describe('MCP server extraction per agent format', () => {
 });
 
 describe('locations', () => {
-  test('AG_AGENT_HOME overrides the home folder; flags override the environment', () => {
+  test('SAFETYCATCH_AGENT_HOME overrides the home folder; flags override the environment', () => {
     const a = tempDir();
     const b = tempDir();
-    assert.equal(resolveLocations({ env: { AG_AGENT_HOME: a }, cwd: b }).home, a);
-    assert.equal(resolveLocations({ home: b, env: { AG_AGENT_HOME: a }, cwd: b }).home, b);
-    assert.equal(resolveLocations({ env: { AG_AGENT_HOME: a }, cwd: b }).homeOverridden, true);
+    assert.equal(resolveLocations({ env: { SAFETYCATCH_AGENT_HOME: a }, cwd: b }).home, a);
+    assert.equal(resolveLocations({ home: b, env: { SAFETYCATCH_AGENT_HOME: a }, cwd: b }).home, b);
+    assert.equal(resolveLocations({ env: { SAFETYCATCH_AGENT_HOME: a }, cwd: b }).homeOverridden, true);
   });
 
   test('the current folder is the project unless it is the home folder', () => {

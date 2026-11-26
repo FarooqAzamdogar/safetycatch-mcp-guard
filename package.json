@@ -1,13 +1,13 @@
 {
-  "name": "actionguard-agent",
+  "name": "safetycatch-mcp-guard",
   "version": "0.1.0",
   "description": "Guard for people who use AI coding agents and MCP tools: scans agent configuration and instruction files for risky settings, hidden instructions and misuse of AI CLIs, seals the approved state, detects MCP rug pulls and config tampering, and ships a Claude Code PreToolUse hook.",
   "license": "Apache-2.0 AND CC-BY-4.0",
-  "author": "The ActionGuard Authors",
+  "author": "The SafetyCatch Authors",
   "type": "module",
   "private": true,
   "bin": {
-    "ag-agent": "dist/ag-agent.mjs"
+    "safetycatch-agent": "dist/safetycatch-agent.mjs"
   },
   "files": [
     "dist",
@@ -43,7 +43,7 @@
     "supply-chain"
   ],
   "dependencies": {
-    "actionguard-engine": "link:../actionguard-engine"
+    "safetycatch-engine": "link:../safetycatch-engine"
   },
   "devDependencies": {
     "@types/node": "24.19.4",

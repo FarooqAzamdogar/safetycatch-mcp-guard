@@ -2,7 +2,7 @@
 
 <!-- Generated from src/agents/registry.ts and src/rules/aicli.ts by "pnpm run docs:agents". Do not edit by hand. -->
 
-This page lists every file `ag-agent` looks for and every AI CLI flag it knows, and says for each one whether it was **verified** against the vendor's official documentation on **2026-11-26** (with the link that was read) or is **unverified** (taken from older documentation or common practice; treat it as best effort).
+This page lists every file `safetycatch-agent` looks for and every AI CLI flag it knows, and says for each one whether it was **verified** against the vendor's official documentation on **2026-11-26** (with the link that was read) or is **unverified** (taken from older documentation or common practice; treat it as best effort).
 
 Paths are relative to a base folder: your home folder (`~/`), the project folder, or the per-user application data folder (*): `%APPDATA%` on Windows, `~/Library/Application Support` on macOS, `$XDG_CONFIG_HOME` or `~/.config` on Linux. `*` matches inside one path segment, `**` any number of folders (bounded depth). `CLAUDE_CONFIG_DIR` and `CODEX_HOME` are honoured when no explicit `--home` is given.
 
@@ -14,7 +14,7 @@ Paths are relative to a base folder: your home folder (`~/`), the project folder
 - **Cursor CLI** documents its program as `agent`; the older `cursor-agent` name is unverified. `.cursor/rules` requires `.mdc` files (plain `.md` is ignored by Cursor).
 - **VS Code** documents `.vscode/mcp.json` (key `servers`), a user-profile `mcp.json` (no path given), a workspace-root `.mcp.json` behind an experimental setting, and `~/.copilot/mcp-config.json`.
 - **Claude Code**: `permissions.defaultMode` values `auto` and `bypassPermissions` no longer take effect from project or local settings (since v2.1.257); an unanchored allow rule such as `*` or `mcp__*` is skipped. Both are still reported, because older versions honoured them and because they show intent.
-- **MCP** current revision is **2026-07-28**: the `initialize` handshake is gone, every request carries its protocol version in `_meta`, and `server/discover` is the recommended stdio probe. `--probe` and `ag-agent mcp` follow it and keep the legacy handshake as a fallback.
+- **MCP** current revision is **2026-07-28**: the `initialize` handshake is gone, every request carries its protocol version in `_meta`, and `server/discover` is the recommended stdio probe. `--probe` and `safetycatch-agent mcp` follow it and keep the legacy handshake as a fallback.
 
 ## Not covered yet
 

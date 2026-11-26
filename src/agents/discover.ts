@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
 // Find agent configuration and instruction files. Read-only: files are read
@@ -15,7 +15,7 @@ export interface Locations {
   home: string | null;
   /** Project folder to scan, or null to skip project files. */
   project: string | null;
-  /** True when the home folder was given explicitly (flag or AG_AGENT_HOME). Environment overrides are then ignored. */
+  /** True when the home folder was given explicitly (flag or SAFETYCATCH_AGENT_HOME). Environment overrides are then ignored. */
   homeOverridden: boolean;
   platform: NodeJS.Platform;
   env: Readonly<Record<string, string | undefined>>;
@@ -35,7 +35,7 @@ export interface LocationOptions {
 export function resolveLocations(options: LocationOptions = {}): Locations {
   const env = options.env ?? process.env;
   const cwd = options.cwd ?? process.cwd();
-  const explicitHome = options.home ?? (env['AG_AGENT_HOME'] !== undefined && env['AG_AGENT_HOME'] !== '' ? env['AG_AGENT_HOME'] : undefined);
+  const explicitHome = options.home ?? (env['SAFETYCATCH_AGENT_HOME'] !== undefined && env['SAFETYCATCH_AGENT_HOME'] !== '' ? env['SAFETYCATCH_AGENT_HOME'] : undefined);
   const home = options.noHome === true ? null : resolve(cwd, explicitHome ?? homedir());
   let project: string | null = options.noProject === true ? null : resolve(cwd, options.project ?? cwd);
   // Scanning the home folder "as a project" would mislabel personal files as repository files.

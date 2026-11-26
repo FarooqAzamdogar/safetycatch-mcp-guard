@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
 // Message catalog: every user-facing string that is not a rule text.
@@ -26,7 +26,7 @@ Commands
   rules                   List all rules.
 
 Where to look
-  --home <dir>            Home folder to scan (default: your home folder, or AG_AGENT_HOME).
+  --home <dir>            Home folder to scan (default: your home folder, or SAFETYCATCH_AGENT_HOME).
   --project <dir>         Project folder to scan (default: the current folder).
   --no-home               Skip user-level files.
   --no-project            Skip project files.
@@ -39,8 +39,8 @@ scan options
   --verbose               List every file that was found.
 
 seal / verify options
-  --seal-file <path>      Seal location (default: <home>/.actionguard/agent-seal.json, or
-                          <project>/.actionguard/agent-seal.json when --project is given).
+  --seal-file <path>      Seal location (default: <home>/.safetycatch/agent-seal.json, or
+                          <project>/.safetycatch/agent-seal.json when --project is given).
   --probe                 START each local (stdio) MCP server and record its tool list.
                           This RUNS the server commands from your config files. No tool is ever called.
   --yes                   Do not ask before --probe runs the commands.
@@ -65,9 +65,9 @@ Exit codes
   64 usage error      70 internal error
 
 Environment
-  AG_AGENT_HOME           Home folder to use instead of the real one.
-  AG_AGENT_SEAL_KEY       Secret used to sign the seal (HMAC). Without it the seal is only checksummed.
-  AG_AGENT_HOOK_FAIL_OPEN Set to 1 for the same effect as --fail-open.
+  SAFETYCATCH_AGENT_HOME           Home folder to use instead of the real one.
+  SAFETYCATCH_AGENT_SEAL_KEY       Secret used to sign the seal (HMAC). Without it the seal is only checksummed.
+  SAFETYCATCH_AGENT_HOOK_FAIL_OPEN Set to 1 for the same effect as --fail-open.
 `,
   unknownCommand: (name: string): string => `Unknown command "${name}". Run "${CLI_NAME} help".`,
   unknownOption: (name: string): string => `Unknown option "${name}". Run "${CLI_NAME} help".`,
@@ -91,7 +91,7 @@ Environment
   fileInvalid: (format: string, why: string): string => `not valid ${format}: ${why}`,
 
   // ---------------------------------------------------------------- scan report
-  scanTitle: 'ActionGuard agent scan',
+  scanTitle: 'SafetyCatch agent scan',
   scanned: (files: number, servers: number): string => `Checked ${files} file(s) and ${servers} MCP server definition(s).`,
   nothingFound: 'No warning signs found. That does not prove everything is safe.',
   noFiles: 'No agent files were found in the scanned folders.',
@@ -109,8 +109,8 @@ Environment
   sealWritten: (path: string, files: number, servers: number): string => `Seal written to ${path}: ${files} file(s), ${servers} MCP server definition(s).`,
   sealDigest: (digest: string): string => `Seal digest: ${digest}`,
   sealDigestHint: `Keep this digest somewhere outside this computer (password manager, CI secret). "${CLI_NAME} verify --expect-digest <digest>" then also detects a replaced seal file.`,
-  sealUnsigned: 'The seal is checksummed but not signed: someone who can change your files can also rewrite the seal. Set AG_AGENT_SEAL_KEY or use --expect-digest for tamper evidence.',
-  sealSigned: 'The seal is signed with your AG_AGENT_SEAL_KEY.',
+  sealUnsigned: 'The seal is checksummed but not signed: someone who can change your files can also rewrite the seal. Set SAFETYCATCH_AGENT_SEAL_KEY or use --expect-digest for tamper evidence.',
+  sealSigned: 'The seal is signed with your SAFETYCATCH_AGENT_SEAL_KEY.',
   sealFindingsHint: (n: number): string => `The sealed state has ${n} open finding(s) at medium or above. Sealing records the state, it does not make it safe. Run "${CLI_NAME} scan" to see them.`,
   probeWarning: `--probe will START the MCP server commands below with your user account, exactly as your agent would.
 Only continue if you already trust these commands. No tool will be called; only the tool list is requested.`,
@@ -122,15 +122,15 @@ Only continue if you already trust these commands. No tool will be called; only 
   probeFailed: (name: string, why: string): string => `  ${name}: could not list tools (${why})`,
 
   // ---------------------------------------------------------------- verify
-  verifyTitle: 'ActionGuard agent verify',
+  verifyTitle: 'SafetyCatch agent verify',
   verifyOk: 'Nothing changed since the seal.',
   verifyChanged: (n: number): string => `${n} change(s) since the seal:`,
   verifyNextStep: `If you made these changes yourself, run "${CLI_NAME} seal" again to approve the new state. If not, undo them and find out what changed your files.`,
   sealMissing: (path: string): string => `No seal found at ${path}. Run "${CLI_NAME} seal" first.`,
   sealUnreadable: (path: string, why: string): string => `The seal at ${path} cannot be used: ${why}`,
   sealTampered: 'The seal file does not match its own checksum. It was edited or damaged after it was written. Do not trust it; seal again after checking your files.',
-  sealKeyMissing: 'This seal was signed with a key, but AG_AGENT_SEAL_KEY is not set, so its signature cannot be checked.',
-  sealKeyWrong: 'The seal signature does not match AG_AGENT_SEAL_KEY. Either the key is different or the seal was changed.',
+  sealKeyMissing: 'This seal was signed with a key, but SAFETYCATCH_AGENT_SEAL_KEY is not set, so its signature cannot be checked.',
+  sealKeyWrong: 'The seal signature does not match SAFETYCATCH_AGENT_SEAL_KEY. Either the key is different or the seal was changed.',
   sealDigestMismatch: 'The seal digest is not the one you expected (--expect-digest). The seal file was replaced or re-created.',
   sealOtherProject: 'Note: this seal was made in a different folder. If these changes are unexpected, check that you are verifying the right project.',
   sealProbeHint: 'The seal contains MCP tool lists. Run verify with --probe to compare them (this starts the server commands).',
@@ -166,10 +166,10 @@ Only continue if you already trust these commands. No tool will be called; only 
   watchSealDiffers: `  This differs from your seal. Run "${CLI_NAME} verify" for details.`,
 
   // ---------------------------------------------------------------- hook
-  hookBlocked: 'ActionGuard blocked this action',
-  hookAsk: 'ActionGuard wants you to look at this action first',
-  hookFailClosed: 'ActionGuard could not check this action because of an internal error, so it was blocked to be safe. To allow actions when the check fails, start the hook with --fail-open.',
-  hookBadInput: 'ActionGuard could not read the hook input (it was not valid JSON), so the action was blocked to be safe.',
+  hookBlocked: 'SafetyCatch blocked this action',
+  hookAsk: 'SafetyCatch wants you to look at this action first',
+  hookFailClosed: 'SafetyCatch could not check this action because of an internal error, so it was blocked to be safe. To allow actions when the check fails, start the hook with --fail-open.',
+  hookBadInput: 'SafetyCatch could not read the hook input (it was not valid JSON), so the action was blocked to be safe.',
   hookOverride: 'If you are sure, run it yourself in a terminal, outside the agent.',
   hookConfigIntro: `Add this to the "hooks" section of ~/.claude/settings.json (user) or .claude/settings.json (project).
 ${PRODUCT_NAME} does not edit your settings. Merge by hand if you already have PreToolUse hooks.`,

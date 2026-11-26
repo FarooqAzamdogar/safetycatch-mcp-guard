@@ -1,7 +1,7 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
-// The severity scale shared by the ActionGuard suite, from least to most
+// The severity scale shared by the SafetyCatch suite, from least to most
 // severe. Kept here (instead of imported from the engine) so that code which
 // only compares levels does not need the engine to be loaded.
 

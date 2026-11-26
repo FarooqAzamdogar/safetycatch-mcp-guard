@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. This project follows the ActionGuard engineering conventions (`../docs/CONVENTIONS.md`); the points that matter most here are repeated below.
+Thank you for helping. This project follows the SafetyCatch engineering conventions (`../docs/CONVENTIONS.md`); the points that matter most here are repeated below.
 
 ## Setup
 
@@ -8,8 +8,8 @@ Requirements: Node.js 22.18 or newer. No native build tools are needed.
 
 ```bash
 # both repositories side by side
-cd actionguard-engine && pnpm install --frozen-lockfile && pnpm run build
-cd ../actionguard-agent && pnpm install --frozen-lockfile
+cd safetycatch-engine && pnpm install --frozen-lockfile && pnpm run build
+cd ../safetycatch-mcp-guard && pnpm install --frozen-lockfile
 pnpm run check            # typecheck + tests + build; must pass before a pull request
 ```
 
@@ -17,7 +17,7 @@ pnpm run check            # typecheck + tests + build; must pass before a pull r
 |---|---|
 | `pnpm run typecheck` | `tsc --noEmit` (strict, `erasableSyntaxOnly`) |
 | `pnpm test` | `node --test "test/**/*.test.ts"` directly on TypeScript |
-| `pnpm run build` | bundles `dist/ag-agent.mjs` (a small launcher that turns on Node's compile cache, plus the CLI chunk and a lazily loaded engine chunk) with esbuild |
+| `pnpm run build` | bundles `dist/safetycatch-agent.mjs` (a small launcher that turns on Node's compile cache, plus the CLI chunk and a lazily loaded engine chunk) with esbuild |
 | `pnpm run check` | all three |
 | `pnpm run knip` | lists unused files, exports and dependencies with [Knip](https://knip.dev) (fetched by `pnpm dlx`, not a dependency; CI runs it on Linux) |
 | `pnpm run docs` | regenerates `docs/RULES.md` and `docs/SUPPORTED_AGENTS.md` |
@@ -34,7 +34,7 @@ src/scan.ts      discover -> parse -> rules -> findings
 src/seal.ts      seal file, integrity, comparison
 src/probe.ts     opt-in MCP client (lists tools, never calls one)
 src/hook/        Claude Code PreToolUse hook
-src/mcp/         the "ag-agent mcp" server
+src/mcp/         the "safetycatch-agent mcp" server
 src/report.ts    text, JSON and SARIF output
 src/launcher.ts  entry of the built command: turns on the compile cache, then loads src/bin.ts
 src/cli.ts       command line; src/messages.ts holds every user-facing string

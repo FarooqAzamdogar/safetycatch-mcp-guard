@@ -1,6 +1,6 @@
 # Roadmap
 
-Where actionguard-agent goes after 0.1.0. Items are ordered inside each group by how much they would help ordinary users.
+Where safetycatch-mcp-guard goes after 0.1.0. Items are ordered inside each group by how much they would help ordinary users.
 
 ## Next (0.2)
 
@@ -22,7 +22,7 @@ Where actionguard-agent goes after 0.1.0. Items are ordered inside each group by
 - **Remote MCP servers**: opt-in listing of tools over Streamable HTTP (a network feature, off by default, listed under "Network use"), including OAuth-protected servers the user already signed in to.
 - **A maintained prompt-injection test corpus from real tool outputs.** Collected, defanged samples of injected instructions as they appear in web pages, issues, e-mails, PDF text, tool descriptions and tool results, with benign look-alikes; used to measure precision and recall of the phrasing rules and published under CC-BY-4.0.
 - **More languages** for injection phrasing (starting with es, fr, de, pt, zh, ja, ru, ar, hi), marked "needs native review" until reviewed.
-- **Git integration**: `ag-agent install-git-hook` (pre-commit / post-checkout / post-merge) that warns when a checkout or pull changes agent files, since that is the moment a malicious repository change arrives.
+- **Git integration**: `safetycatch-agent install-git-hook` (pre-commit / post-checkout / post-merge) that warns when a checkout or pull changes agent files, since that is the moment a malicious repository change arrives.
 - **Editor auto-run vectors**: `.vscode/tasks.json` with `runOn: folderOpen`, dev-container lifecycle commands, and `.git/hooks`, which are not AI-specific but are used together with agent config in the same attacks.
 - **Dependency lifecycle scan by default** with caching, and the same check for Python (`setup.py`, build hooks) and other ecosystems.
 - **Skill and plugin provenance**: record where an installed skill or plugin came from (marketplace, git commit) and warn when it updates.
@@ -32,7 +32,7 @@ Where actionguard-agent goes after 0.1.0. Items are ordered inside each group by
 ## Ideas found during the prior-art check
 
 - Snyk Agent Scan (formerly Invariant MCP-Scan) and Cisco MCP Scanner scan MCP servers and skills but need Python and, for some checks, an online service; a zero-dependency, offline, plain-language tool for individuals is the niche here. Interoperate by reading and writing their finding formats where possible.
-- Nothing found watches agent configuration for persistence (hooks, MCP servers added by malware). The seal covers this; process-level attribution ("who wrote this file") needs OS support and is planned with the ActionGuard desktop guard.
+- Nothing found watches agent configuration for persistence (hooks, MCP servers added by malware). The seal covers this; process-level attribution ("who wrote this file") needs OS support and is planned with the SafetyCatch desktop guard.
 - The MCP 2026-07-28 revision is stateless and moves more responsibility to clients; a client-side pinning layer is more valuable than before (see "MCP pinning proxy").
 - Tool results, not only tool descriptions, carry injections; scanning results needs the proxy or PostToolUse hooks.
 

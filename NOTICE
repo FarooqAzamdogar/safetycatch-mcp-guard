@@ -1,5 +1,5 @@
-actionguard-agent
-Copyright 2026 The ActionGuard Authors
+safetycatch-mcp-guard
+Copyright 2026 The SafetyCatch Authors
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 The rule catalog (ids, titles, explanations, fix advice), the detection
@@ -11,11 +11,11 @@ International license (CC-BY-4.0), https://creativecommons.org/licenses/by/4.0/
 Third-party components
 ----------------------
 
-actionguard-engine 0.1.0 (runtime dependency; included in the built bundle)
-  Copyright 2026 The ActionGuard Authors
+safetycatch-engine 0.1.0 (runtime dependency; included in the built bundle)
+  Copyright 2026 The SafetyCatch Authors
   License: Apache-2.0 (rules and data: CC-BY-4.0)
 
-tldts and tldts-core 7.6.0 (dependency of actionguard-engine; included in the built bundle)
+tldts and tldts-core 7.6.0 (dependency of safetycatch-engine; included in the built bundle)
   Copyright (c) 2017 Thomas Parisot, 2018 Remi Berson
   License: MIT - https://github.com/remusao/tldts
 

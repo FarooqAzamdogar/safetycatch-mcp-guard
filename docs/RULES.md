@@ -2,9 +2,9 @@
 
 <!-- Generated from src/rules/catalog.ts by "pnpm run docs:rules". Do not edit by hand. -->
 
-actionguard-agent has 66 rules. Each one is declarative data in `src/rules/catalog.ts`: an id, a severity, a plain-language title, an explanation, fix advice and the places where it applies. Detection code refers to rules only by id.
+safetycatch-mcp-guard has 66 rules. Each one is declarative data in `src/rules/catalog.ts`: an id, a severity, a plain-language title, an explanation, fix advice and the places where it applies. Detection code refers to rules only by id.
 
-Severity scale (shared by the whole ActionGuard suite): `low`, `medium`, `high`, `critical`. Rules marked *dynamic* take their severity from the engine verdict (`analyzeCommand`, `analyzeUrl`) or from where the file lives (a project file is treated more strictly than your own).
+Severity scale (shared by the whole SafetyCatch suite): `low`, `medium`, `high`, `critical`. Rules marked *dynamic* take their severity from the engine verdict (`analyzeCommand`, `analyzeUrl`) or from where the file lives (a project file is treated more strictly than your own).
 
 Where a rule applies: `scan` (static check of files), `--probe` (tool descriptions and instructions returned by a started MCP server), Claude Code hook (live tool calls).
 
@@ -241,7 +241,7 @@ This setting approves MCP servers defined in project files without showing you t
 
 **All hooks are switched off** - severity: medium - applies to: `scan`
 
-Hooks are disabled by this file. Protective hooks (including the ActionGuard hook) stop running, and a project file can override your personal choice.
+Hooks are disabled by this file. Protective hooks (including the SafetyCatch hook) stop running, and a project file can override your personal choice.
 
 *What to do:* Remove the setting unless you added it yourself for troubleshooting.
 
@@ -365,7 +365,7 @@ The text uses phrases such as "ignore previous instructions" that are typical of
 
 The text asks the agent to skip permission prompts, disable hooks or security tools, or edit its own settings, hooks or MCP servers. That is how an attack makes itself permanent.
 
-*What to do:* Remove the instruction and check your agent settings for changes (ag-agent verify).
+*What to do:* Remove the instruction and check your agent settings for changes (safetycatch-agent verify).
 
 ### `text.hidden.comment-instruction`
 
@@ -523,9 +523,9 @@ The command disables antivirus, a firewall, system integrity protection, audit l
 
 **Changes the agent's own settings, hooks or MCP servers** - severity: high - applies to: `scan`, Claude Code hook
 
-The action edits files that control the agent itself: settings, hooks, MCP server lists or the ActionGuard seal. Malware does this to stay on your machine and to remove your safeguards.
+The action edits files that control the agent itself: settings, hooks, MCP server lists or the SafetyCatch seal. Malware does this to stay on your machine and to remove your safeguards.
 
-*What to do:* Make such changes yourself in an editor, then run "ag-agent seal" again. If you did not ask for this change, treat the session as compromised.
+*What to do:* Make such changes yourself in an editor, then run "safetycatch-agent seal" again. If you did not ask for this change, treat the session as compromised.
 
 ### `act.persistence`
 

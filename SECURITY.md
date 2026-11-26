@@ -27,6 +27,6 @@ Only the latest 0.x release receives fixes until 1.0.
 
 ## Hardening notes for users
 
-- Keep the seal digest or `AG_AGENT_SEAL_KEY` somewhere a local attacker cannot read (see README "Keeping the seal honest").
+- Keep the seal digest or `SAFETYCATCH_AGENT_SEAL_KEY` somewhere a local attacker cannot read (see README "Keeping the seal honest").
 - Use `--probe` only for MCP servers you would start anyway; it runs their commands.
 - The hook is defence in depth. Keep your agent's own permission prompts on.

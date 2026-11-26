@@ -1,20 +1,20 @@
 # The Claude Code hook
 
-`ag-agent hook claude-pretooluse` is a [Claude Code](https://code.claude.com/docs/en/hooks) **PreToolUse** hook. Claude Code starts it before a tool runs, hands it the tool call as JSON on standard input, and obeys its answer. The hook blocks high-risk actions with a plain-language reason and asks you to confirm medium-risk ones.
+`safetycatch-agent hook claude-pretooluse` is a [Claude Code](https://code.claude.com/docs/en/hooks) **PreToolUse** hook. Claude Code starts it before a tool runs, hands it the tool call as JSON on standard input, and obeys its answer. The hook blocks high-risk actions with a plain-language reason and asks you to confirm medium-risk ones.
 
 Hook coverage is **Claude Code only** for now (see [ROADMAP.md](../ROADMAP.md) for other agents).
 
 ## Install
 
-1. Build the tool (`pnpm run build`) or install it so that `ag-agent` is on your `PATH`.
+1. Build the tool (`pnpm run build`) or install it so that `safetycatch-agent` is on your `PATH`.
 2. Print the settings snippet:
 
    ```bash
-   ag-agent hook print-config            # or: node dist/ag-agent.mjs hook print-config
+   safetycatch-agent hook print-config            # or: node dist/safetycatch-agent.mjs hook print-config
    ```
 
-3. Merge the printed `hooks` block into `~/.claude/settings.json` (all projects) or `.claude/settings.json` (one project) **yourself**. `ag-agent` never writes to your settings.
-4. Run `ag-agent seal` afterwards so that `ag-agent verify` notices if the hook is later removed.
+3. Merge the printed `hooks` block into `~/.claude/settings.json` (all projects) or `.claude/settings.json` (one project) **yourself**. `safetycatch-agent` never writes to your settings.
+4. Run `safetycatch-agent seal` afterwards so that `safetycatch-agent verify` notices if the hook is later removed.
 
 The snippet looks like this (the command is the path of the script that printed it):
 
@@ -24,26 +24,26 @@ The snippet looks like this (the command is the path of the script that printed 
     "PreToolUse": [
       {
         "matcher": "Bash|PowerShell|Read|Write|Edit|MultiEdit|NotebookEdit|WebFetch|WebSearch",
-        "hooks": [{ "type": "command", "command": "node \"/path/to/dist/ag-agent.mjs\" hook claude-pretooluse", "timeout": 15, "onFailure": "block" }]
+        "hooks": [{ "type": "command", "command": "node \"/path/to/dist/safetycatch-agent.mjs\" hook claude-pretooluse", "timeout": 15, "onFailure": "block" }]
       },
       {
         "matcher": "mcp__.*",
-        "hooks": [{ "type": "command", "command": "node \"/path/to/dist/ag-agent.mjs\" hook claude-pretooluse", "timeout": 15, "onFailure": "block" }]
+        "hooks": [{ "type": "command", "command": "node \"/path/to/dist/safetycatch-agent.mjs\" hook claude-pretooluse", "timeout": 15, "onFailure": "block" }]
       }
     ]
   }
 }
 ```
 
-`"onFailure": "block"` is documented for hooks that time out: by default a timed-out PreToolUse hook does **not** block the call, with this field it does. If your Claude Code version reports the field as unknown, use `ag-agent hook print-config --compat`, which leaves it out. The hook itself needs no help for its own errors: it exits with code 2, which always blocks.
+`"onFailure": "block"` is documented for hooks that time out: by default a timed-out PreToolUse hook does **not** block the call, with this field it does. If your Claude Code version reports the field as unknown, use `safetycatch-agent hook print-config --compat`, which leaves it out. The hook itself needs no help for its own errors: it exits with code 2, which always blocks.
 
 ## What it checks
 
 | Tool | Check | Result |
 |---|---|---|
-| `Bash`, `PowerShell` | `analyzeCommand` from actionguard-engine (download-and-run, hidden or encoded scripts, security tampering, destructive commands), plus agent-specific rules: reading credential stores or browser profiles, sending secrets to the network, switching security tools off, editing agent settings / hooks / MCP lists, adding start-up entries, starting another AI CLI with its checks off | blocked when high or critical |
+| `Bash`, `PowerShell` | `analyzeCommand` from safetycatch-engine (download-and-run, hidden or encoded scripts, security tampering, destructive commands), plus agent-specific rules: reading credential stores or browser profiles, sending secrets to the network, switching security tools off, editing agent settings / hooks / MCP lists, adding start-up entries, starting another AI CLI with its checks off | blocked when high or critical |
 | `Read` | credential stores and browser profile files | blocked |
-| `Write`, `Edit`, `MultiEdit`, `NotebookEdit` | agent settings, hooks, MCP server lists, the ActionGuard seal, shell profiles, `authorized_keys`, git hooks, launch agents; and hidden Unicode or prompt-injection phrasing written into instruction files (`CLAUDE.md`, `AGENTS.md`, rules, skills) | blocked |
+| `Write`, `Edit`, `MultiEdit`, `NotebookEdit` | agent settings, hooks, MCP server lists, the SafetyCatch seal, shell profiles, `authorized_keys`, git hooks, launch agents; and hidden Unicode or prompt-injection phrasing written into instruction files (`CLAUDE.md`, `AGENTS.md`, rules, skills) | blocked |
 | `WebFetch` | `analyzeUrl` on the address; secrets in the address or prompt | blocked when high, asked when medium |
 | `WebSearch` | secrets in the query | blocked |
 | `mcp__*` | secrets in the tool input; look-alike addresses in the input | blocked |
@@ -53,7 +53,7 @@ Rule ids, explanations and fix advice are in [RULES.md](RULES.md) (category "Liv
 
 Decisions: **critical / high -> deny**, **medium -> ask**, **low or nothing -> no output**. The hook never returns `allow`: when it has nothing to say it stays silent, so your normal permission prompts stay in charge. It can only add friction, never remove it.
 
-Options: `--on-high ask` (ask instead of block), `--on-medium allow`, `--fail-open` (or `AG_AGENT_HOOK_FAIL_OPEN=1`).
+Options: `--on-high ask` (ask instead of block), `--on-medium allow`, `--fail-open` (or `SAFETYCATCH_AGENT_HOOK_FAIL_OPEN=1`).
 
 ## The contract we follow
 
@@ -76,7 +76,7 @@ Because "any other code" lets the call through, every failure path of this hook 
   "hookSpecificOutput": {
     "hookEventName": "PreToolUse",
     "permissionDecision": "deny",
-    "permissionDecisionReason": "ActionGuard blocked this action: ..."
+    "permissionDecisionReason": "SafetyCatch blocked this action: ..."
   }
 }
 ```
@@ -102,14 +102,14 @@ Because "any other code" lets the call through, every failure path of this hook 
 
 ## Speed
 
-The hook is a new Node.js process per tool call. To keep that cheap the engine is loaded only when it is needed: reading and editing ordinary files is answered from path rules alone. Measured on the (loaded) development machine on 2026-11-26, where an empty `node -e ""` took about 0.3 to 0.4 s: file tools about 0.5 s, shell commands about 1.6 s. Most of the shell figure is the import of actionguard-engine, which compiles its Unicode-aware phrase rules when it loads; this is reported to the engine project (see ROADMAP).
+The hook is a new Node.js process per tool call. To keep that cheap the engine is loaded only when it is needed: reading and editing ordinary files is answered from path rules alone. Measured on the (loaded) development machine on 2026-11-26, where an empty `node -e ""` took about 0.3 to 0.4 s: file tools about 0.5 s, shell commands about 1.6 s. Most of the shell figure is the import of safetycatch-engine, which compiles its Unicode-aware phrase rules when it loads; this is reported to the engine project (see ROADMAP).
 
 ## Limits
 
 - **Static.** The command text is analysed, not executed: variables built at run time, encodings the engine does not decode, aliases and scripts written to disk and run later are not seen.
 - **Only the tools in the matcher.** Sub-agents, plugins and MCP servers that act outside Claude Code's tools are not covered.
-- **The hook can be removed.** Anything that can edit your settings can delete the hook. The hook blocks the agent from doing so through `Write`, `Edit` and common shell forms, and `ag-agent verify` / `ag-agent watch` report a changed settings file, but this is detection, not prevention.
-- **Hooks do not run everywhere.** `disableAllHooks`, `--bare` and safe mode switch user hooks off; a project file that sets `disableAllHooks` is reported by `ag-agent scan` (`settings.hooks-disabled`).
+- **The hook can be removed.** Anything that can edit your settings can delete the hook. The hook blocks the agent from doing so through `Write`, `Edit` and common shell forms, and `safetycatch-agent verify` / `safetycatch-agent watch` report a changed settings file, but this is detection, not prevention.
+- **Hooks do not run everywhere.** `disableAllHooks`, `--bare` and safe mode switch user hooks off; a project file that sets `disableAllHooks` is reported by `safetycatch-agent scan` (`settings.hooks-disabled`).
 - **Time of check versus time of use.** The command that is checked is the command Claude Code runs, but files it refers to can change between the check and the run.
 - **English patterns.** Prompt-injection phrasing in other languages is not recognised yet.
 
@@ -119,7 +119,7 @@ Put a hook input into a file and pipe it in (do not pass commands as arguments):
 
 ```bash
 printf '%s' '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"pnpm test"}}' > in.json
-node dist/ag-agent.mjs hook claude-pretooluse < in.json; echo "exit: $?"
+node dist/safetycatch-agent.mjs hook claude-pretooluse < in.json; echo "exit: $?"
 ```
 
 No output and exit code 0 means "nothing to add". A blocked call prints the JSON shown above.

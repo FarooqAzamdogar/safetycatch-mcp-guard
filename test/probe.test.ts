@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
 // The opt-in MCP probe, tested against a fake stdio MCP server that is written
@@ -104,7 +104,7 @@ describe('probe: servers that misbehave', () => {
   }
 
   test('a command that does not exist gives "failed", not an exception', async () => {
-    const result = await probeServer(serverDef('ghost', 'ag-agent-test-no-such-program-xyz', []), { timeoutMs: 3000 });
+    const result = await probeServer(serverDef('ghost', 'safetycatch-agent-test-no-such-program-xyz', []), { timeoutMs: 3000 });
     assert.equal(result.record.status, 'failed');
   });
 

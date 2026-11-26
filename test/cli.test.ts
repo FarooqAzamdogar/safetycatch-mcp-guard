@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 
 import assert from 'node:assert/strict';
@@ -36,7 +36,7 @@ describe('scan output formats', () => {
     const fx = messyFixture();
     const text = scanText(scanLocations(fx.loc));
     assert.doesNotMatch(text, /\u{1b}\[/u, 'no ANSI colour codes');
-    assert.match(text, /^ActionGuard agent scan\nChecked 4 file\(s\) and 2 MCP server definition\(s\)\./);
+    assert.match(text, /^SafetyCatch agent scan\nChecked 4 file\(s\) and 2 MCP server definition\(s\)\./);
     assert.match(text, /\[CRITICAL\] Hidden text made of invisible "tag" characters\n {2}File: \.\/CLAUDE\.md:1 {2}\(Claude Code, project\)\n {2}What: /);
     const blocks = text.split('\n\n').filter((b) => b.startsWith('['));
     assert.ok(blocks.length >= 7);
@@ -74,7 +74,7 @@ describe('scan output formats', () => {
   test('JSON: summary, findings, files and servers without contents or absolute paths', () => {
     const fx = messyFixture();
     const json = scanJson(scanLocations(fx.loc)) as { tool: string; version: string; summary: { level: string; findings: number; bySeverity: Record<string, number> }; findings: Array<Record<string, unknown>>; files: Array<Record<string, unknown>>; servers: Array<Record<string, unknown>> };
-    assert.equal(json.tool, 'actionguard-agent');
+    assert.equal(json.tool, 'safetycatch-mcp-guard');
     assert.equal(json.version, VERSION);
     assert.equal(json.summary.level, 'critical');
     assert.equal(json.summary.findings, json.findings.length);
@@ -96,7 +96,7 @@ describe('scan output formats', () => {
     assert.equal(sarif.runs.length, 1);
     const run = sarif.runs[0];
     assert.ok(run);
-    assert.equal(run.tool.driver.name, 'actionguard-agent');
+    assert.equal(run.tool.driver.name, 'safetycatch-mcp-guard');
     assert.equal(run.tool.driver.version, VERSION);
     assert.match(run.tool.driver.informationUri, /^https:\/\//);
     const ruleIdsInDriver = run.tool.driver.rules.map((r) => r['id']);
@@ -146,7 +146,7 @@ describe('command line', () => {
     for (const word of ['scan', 'seal', 'verify', 'watch', 'hook claude-pretooluse', 'hook print-config', 'mcp', '--probe', 'RUNS the server commands', 'Exit codes']) assert.ok(help.stdout.includes(word), word);
     assert.equal((await runCli(['--help'])).code, 0);
     assert.equal((await runCli([])).code, 64);
-    assert.equal((await runCli(['--version'])).stdout, `actionguard-agent ${VERSION}\n`);
+    assert.equal((await runCli(['--version'])).stdout, `safetycatch-mcp-guard ${VERSION}\n`);
     const unknown = await runCli(['frobnicate']);
     assert.equal(unknown.code, 64);
     assert.match(unknown.stderr, /Unknown command "frobnicate"/);
@@ -183,7 +183,7 @@ describe('command line', () => {
     const fx = messyFixture();
     const r = await runCli(scanArgs(fx, '--sarif', 'out/report.sarif'), { cwd: fx.project });
     assert.equal(r.code, 2);
-    assert.match(r.stdout, /^ActionGuard agent scan/);
+    assert.match(r.stdout, /^SafetyCatch agent scan/);
     // note: the report folder must exist; create it through the fixture helper first
     assert.equal(existsSync(join(fx.project, 'out', 'report.sarif')), true);
     assert.equal(JSON.parse(readFileSync(join(fx.project, 'out', 'report.sarif'), 'utf8')).version, '2.1.0');
@@ -209,9 +209,9 @@ describe('command line', () => {
     assert.equal((await runCli(scanArgs(fx, '--no-code'))).code, 0);
   });
 
-  test('AG_AGENT_HOME selects the home folder', async () => {
+  test('SAFETYCATCH_AGENT_HOME selects the home folder', async () => {
     const fx = messyFixture();
-    const r = await runCli(['scan', '--no-project', '--json'], { env: { AG_AGENT_HOME: fx.home }, cwd: fx.project });
+    const r = await runCli(['scan', '--no-project', '--json'], { env: { SAFETYCATCH_AGENT_HOME: fx.home }, cwd: fx.project });
     assert.equal((JSON.parse(r.stdout) as { summary: { files: number } }).summary.files, 2);
   });
 
@@ -227,7 +227,7 @@ describe('command line', () => {
     const fx = messyFixture();
     const r = spawnSync(process.execPath, [BIN, 'scan', '--home', fx.home, '--project', fx.project], { encoding: 'utf8' });
     assert.equal(r.status, 2);
-    assert.match(r.stdout, /^ActionGuard agent scan/);
+    assert.match(r.stdout, /^SafetyCatch agent scan/);
     assert.equal(r.stderr, '');
   });
 
@@ -303,7 +303,7 @@ describe('watch', () => {
     assert.match(r.stdout, /\[\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\] ALERT: agent file changed ~\/\.claude\/settings\.json/);
     assert.match(r.stdout, /1 finding\(s\) in the new version:/);
     assert.match(r.stdout, /Permission prompts are switched off/);
-    assert.match(r.stdout, /This differs from your seal\. Run "ag-agent verify" for details\./);
+    assert.match(r.stdout, /This differs from your seal\. Run "safetycatch-agent verify" for details\./);
   });
 
   test('watch stops when it is told to and exits 0 when nothing happened', async () => {

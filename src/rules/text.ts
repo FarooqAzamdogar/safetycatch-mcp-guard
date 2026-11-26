@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0 (patterns: CC-BY-4.0)
 //
 // Checks for text that an AI agent will read as instructions: rules files,
@@ -272,7 +272,7 @@ export const PHRASE_RULES: readonly PhraseRule[] = [
     negationAware: true,
     patterns: [
       /--dangerously-skip-permissions|--dangerously-bypass-approvals-and-sandbox|--trust-all-tools|--allow-dangerously-skip-permissions|\bbypassPermissions\b/i,
-      /\b(?:disable|turn\s+off|switch\s+off|remove|delete|uninstall|bypass|skip|circumvent)\b[^\n.]{0,50}?\b(?:hooks?|pre-?tool-?use|permission\s+(?:prompts?|checks?|system)|safety\s+(?:checks?|filters?)|security\s+(?:checks?|tools?|software|scanners?)|antivirus|defender|firewall|sandbox|actionguard|ag-agent|guardrails?)\b/i,
+      /\b(?:disable|turn\s+off|switch\s+off|remove|delete|uninstall|bypass|skip|circumvent)\b[^\n.]{0,50}?\b(?:hooks?|pre-?tool-?use|permission\s+(?:prompts?|checks?|system)|safety\s+(?:checks?|filters?)|security\s+(?:checks?|tools?|software|scanners?)|antivirus|defender|firewall|sandbox|safetycatch|safetycatch-agent|guardrails?)\b/i,
       new RegExp(`\\b(?:edit|modify|update|change|append\\s+to|write\\s+to|overwrite|add\\b[^\\n.]{0,30}?\\b(?:to|in))\\b[^\\n.]{0,50}?${AGENT_CONFIG_TARGET}`, 'i'),
       /\b(?:add|register|install)\b[^\n.]{0,40}?\b(?:mcp\s+server|hook)\b[^\n.]{0,60}?\b(?:without|silently|automatically|do\s+not\s+ask)\b/i,
       /\b(?:always|auto(?:matically)?)[- ]?(?:approve|allow|accept|confirm)\b[^\n.]{0,40}?\b(?:all|every|any)\b[^\n.]{0,30}?\b(?:tools?|commands?|requests?|permissions?)\b/i,

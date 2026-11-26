@@ -1,8 +1,8 @@
-# actionguard-agent
+# safetycatch-mcp-guard
 
-**A guard for people who use AI coding agents and MCP tools.** `ag-agent` checks the configuration and instruction files of Claude Code, Cursor, VS Code / GitHub Copilot, Windsurf (Devin Desktop), Gemini CLI, Codex CLI, Claude Desktop and others for risky settings, hidden instructions and tampering, remembers the state you approved, tells you what changed, and can stop dangerous actions in Claude Code before they run.
+**A guard for people who use AI coding agents and MCP tools.** `safetycatch-agent` checks the configuration and instruction files of Claude Code, Cursor, VS Code / GitHub Copilot, Windsurf (Devin Desktop), Gemini CLI, Codex CLI, Claude Desktop and others for risky settings, hidden instructions and tampering, remembers the state you approved, tells you what changed, and can stop dangerous actions in Claude Code before they run.
 
-It is part of the [ActionGuard](../README.md) suite and uses the shared [actionguard-engine](../actionguard-engine/README.md) for command, link and secret checks.
+It is part of the [SafetyCatch](../README.md) suite and uses the shared [safetycatch-engine](../safetycatch-engine/README.md) for command, link and secret checks.
 
 - **Status:** 0.1.0, not published to npm. Read-only by default, no network use, no telemetry.
 - **Runs on:** Node.js 22.18 or newer, on Windows, macOS and Linux. Pure TypeScript, no native code.
@@ -15,7 +15,7 @@ It is part of the [ActionGuard](../README.md) suite and uses the shared [actiong
 
 ## What it protects against
 
-| Attack | What `ag-agent` does |
+| Attack | What `safetycatch-agent` does |
 |---|---|
 | **MCP "rug pull"**: a server changes a tool description after you approved it | `seal --probe` records a hash of every tool description; `verify --probe` says which one changed |
 | **Tool poisoning** and **rules-file backdoors**: instructions hidden with invisible Unicode, or text that tells the agent to hide things, read keys or send data out | `scan` reads every instruction file (and, with `--probe`, every tool description) and shows the hidden text |
@@ -27,19 +27,19 @@ It is part of the [ActionGuard](../README.md) suite and uses the shared [actiong
 ## Install
 
 ```bash
-# from the ActionGuard workspace (both folders side by side)
-cd actionguard-engine && pnpm install --frozen-lockfile && pnpm run build
-cd ../actionguard-agent && pnpm install --frozen-lockfile && pnpm run build
+# from the SafetyCatch workspace (both folders side by side)
+cd safetycatch-engine && pnpm install --frozen-lockfile && pnpm run build
+cd ../safetycatch-mcp-guard && pnpm install --frozen-lockfile && pnpm run build
 
-node dist/ag-agent.mjs help          # or: npm link, then "ag-agent help"
+node dist/safetycatch-agent.mjs help          # or: npm link, then "safetycatch-agent help"
 ```
 
 ## Quick start
 
 ```bash
-ag-agent scan          # 1. look at your agent files and the current project
-ag-agent seal          # 2. when you are happy with them, record the state as approved
-ag-agent verify        # 3. later (or from a scheduled task): what changed since then?
+safetycatch-agent scan          # 1. look at your agent files and the current project
+safetycatch-agent seal          # 2. when you are happy with them, record the state as approved
+safetycatch-agent verify        # 3. later (or from a scheduled task): what changed since then?
 ```
 
 `scan` prints each finding with the file, what was seen, why it matters and what to do:
@@ -69,14 +69,14 @@ ag-agent verify        # 3. later (or from a scheduled task): what changed since
 
 | Command | What it does |
 |---|---|
-| `ag-agent scan [--project <dir>] [--home <dir>] [--json] [--sarif <file>]` | Find agent files and report risks. `--deps` also checks install scripts of packages in `node_modules`; `--no-code` skips package.json, scripts and CI workflows; `--no-home` / `--no-project` limit the scope; `--verbose` lists every file. |
-| `ag-agent seal [--project <dir>] [--probe]` | Write the seal: SHA-256 of every discovered file and a fingerprint of every MCP server definition. Without `--project` it covers your user-level files and is stored in `<home>/.actionguard/agent-seal.json`; with `--project` it covers that project and is stored in `<project>/.actionguard/agent-seal.json` (commit it, verify it in CI). |
-| `ag-agent verify [--project <dir>] [--probe] [--expect-digest <hex>]` | Compare the present state with the seal. |
-| `ag-agent watch [--interval <sec>]` | Keep checking; print an alert and re-scan a file when it changes. |
-| `ag-agent hook claude-pretooluse` | The Claude Code hook (reads the hook JSON from standard input). See [docs/HOOKS.md](docs/HOOKS.md). |
-| `ag-agent hook print-config` | Print the settings snippet for the hook. Nothing is written for you. |
-| `ag-agent mcp` | A small MCP server (stdio) with `check_url`, `check_command` and `check_text_for_secrets`, so an agent can ask before it acts. |
-| `ag-agent rules [--json]` | List all rules. |
+| `safetycatch-agent scan [--project <dir>] [--home <dir>] [--json] [--sarif <file>]` | Find agent files and report risks. `--deps` also checks install scripts of packages in `node_modules`; `--no-code` skips package.json, scripts and CI workflows; `--no-home` / `--no-project` limit the scope; `--verbose` lists every file. |
+| `safetycatch-agent seal [--project <dir>] [--probe]` | Write the seal: SHA-256 of every discovered file and a fingerprint of every MCP server definition. Without `--project` it covers your user-level files and is stored in `<home>/.safetycatch/agent-seal.json`; with `--project` it covers that project and is stored in `<project>/.safetycatch/agent-seal.json` (commit it, verify it in CI). |
+| `safetycatch-agent verify [--project <dir>] [--probe] [--expect-digest <hex>]` | Compare the present state with the seal. |
+| `safetycatch-agent watch [--interval <sec>]` | Keep checking; print an alert and re-scan a file when it changes. |
+| `safetycatch-agent hook claude-pretooluse` | The Claude Code hook (reads the hook JSON from standard input). See [docs/HOOKS.md](docs/HOOKS.md). |
+| `safetycatch-agent hook print-config` | Print the settings snippet for the hook. Nothing is written for you. |
+| `safetycatch-agent mcp` | A small MCP server (stdio) with `check_url`, `check_command` and `check_text_for_secrets`, so an agent can ask before it acts. |
+| `safetycatch-agent rules [--json]` | List all rules. |
 
 **Exit codes** (for scripts, CI and git hooks): `0` nothing at medium or above / seal matches; `1` medium findings / something changed; `2` high or critical findings / a high-risk change; `3` the seal is missing, unreadable or fails its integrity check; `64` usage error; `70` internal error.
 
@@ -94,15 +94,15 @@ The probe speaks the current MCP revision (2026-07-28, `server/discover` plus pe
 
 A seal stored next to the files it protects can be rewritten by whoever changed the files. Two ways to anchor it:
 
-- `seal` prints a digest. Keep it elsewhere (password manager, CI secret) and run `ag-agent verify --expect-digest <digest>`.
-- Set `AG_AGENT_SEAL_KEY` to a secret before `seal` and `verify`; the seal is then signed (HMAC-SHA-256) and cannot be re-created without the key.
+- `seal` prints a digest. Keep it elsewhere (password manager, CI secret) and run `safetycatch-agent verify --expect-digest <digest>`.
+- Set `SAFETYCATCH_AGENT_SEAL_KEY` to a secret before `seal` and `verify`; the seal is then signed (HMAC-SHA-256) and cannot be re-created without the key.
 
 ### In CI or a git hook
 
 ```bash
-ag-agent seal --project .                 # once, then commit .actionguard/agent-seal.json
-ag-agent verify --project . || exit 1     # in CI / pre-commit: fails when agent files changed
-ag-agent scan --project . --no-home --sarif agent.sarif   # upload to code scanning
+safetycatch-agent seal --project .                 # once, then commit .safetycatch/agent-seal.json
+safetycatch-agent verify --project . || exit 1     # in CI / pre-commit: fails when agent files changed
+safetycatch-agent scan --project . --no-home --sarif agent.sarif   # upload to code scanning
 ```
 
 ## What the findings mean
@@ -132,7 +132,7 @@ Which files and flags are known, and which of them were verified against vendor 
 
 ## Network use
 
-**None.** `ag-agent` makes no network requests and resolves no host names. Links are judged by their text. Remote MCP servers are not contacted. With `--probe`, the *MCP servers you configured* are started and may use the network themselves, exactly as they do when your agent starts them.
+**None.** `safetycatch-agent` makes no network requests and resolves no host names. Links are judged by their text. Remote MCP servers are not contacted. With `--probe`, the *MCP servers you configured* are started and may use the network themselves, exactly as they do when your agent starts them.
 
 ## Limitations
 
@@ -152,7 +152,7 @@ Which files and flags are known, and which of them were verified against vendor 
 
 | Package | Version | License | Why |
 |---|---|---|---|
-| [actionguard-engine](../actionguard-engine/) | 0.1.1 (`link:../actionguard-engine`) | Apache-2.0 (rules CC-BY-4.0); bundles tldts (MIT) with Public Suffix List data (MPL-2.0) | `analyzeCommand`, `analyzeUrl`, `scanSecrets` and helpers. Pure TypeScript, no network. |
+| [safetycatch-engine](../safetycatch-engine/) | 0.1.1 (`link:../safetycatch-engine`) | Apache-2.0 (rules CC-BY-4.0); bundles tldts (MIT) with Public Suffix List data (MPL-2.0) | `analyzeCommand`, `analyzeUrl`, `scanSecrets` and helpers. Pure TypeScript, no network. |
 
 No other runtime dependencies. The JSON / JSONC, TOML-subset, YAML-subset, front-matter and shell-word parsers and the MCP client and server are implemented in this repository to keep the attack surface small. Dev only: `typescript` 7.0.2, `esbuild` 0.28.2, `@types/node` 24.19.4. `pnpm audit --prod`: 0 vulnerabilities (2026-11-26).
 
@@ -170,4 +170,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [THREAT_MODEL.md](THREAT_MODEL.md), [ROA
 
 ## License
 
-Code: Apache-2.0 (see [LICENSE](LICENSE)). Rule texts, patterns and the agent file registry: CC-BY-4.0 (see [src/rules/README.md](src/rules/README.md)). Third-party notices: [NOTICE](NOTICE). Copyright 2026 The ActionGuard Authors.
+Code: Apache-2.0 (see [LICENSE](LICENSE)). Rule texts, patterns and the agent file registry: CC-BY-4.0 (see [src/rules/README.md](src/rules/README.md)). Third-party notices: [NOTICE](NOTICE). Copyright 2026 The SafetyCatch Authors.

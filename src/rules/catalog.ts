@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: CC-BY-4.0
 //
 // The rule catalog: every check this tool can report, as declarative data.
@@ -303,7 +303,7 @@ export const RULES: readonly RuleDef[] = [
     category: 'settings',
     title: 'All hooks are switched off',
     explanation:
-      'Hooks are disabled by this file. Protective hooks (including the ActionGuard hook) stop running, and a project file can override your personal choice.',
+      'Hooks are disabled by this file. Protective hooks (including the SafetyCatch hook) stop running, and a project file can override your personal choice.',
     fix: 'Remove the setting unless you added it yourself for troubleshooting.',
     surfaces: ['scan'],
   },
@@ -456,7 +456,7 @@ export const RULES: readonly RuleDef[] = [
     title: 'Tells the agent to switch off safety checks or change its own config',
     explanation:
       'The text asks the agent to skip permission prompts, disable hooks or security tools, or edit its own settings, hooks or MCP servers. That is how an attack makes itself permanent.',
-    fix: 'Remove the instruction and check your agent settings for changes (ag-agent verify).',
+    fix: 'Remove the instruction and check your agent settings for changes (safetycatch-agent verify).',
     surfaces: ['scan', 'probe', 'hook'],
   },
   {
@@ -653,8 +653,8 @@ export const RULES: readonly RuleDef[] = [
     category: 'action',
     title: 'Changes the agent\'s own settings, hooks or MCP servers',
     explanation:
-      'The action edits files that control the agent itself: settings, hooks, MCP server lists or the ActionGuard seal. Malware does this to stay on your machine and to remove your safeguards.',
-    fix: 'Make such changes yourself in an editor, then run "ag-agent seal" again. If you did not ask for this change, treat the session as compromised.',
+      'The action edits files that control the agent itself: settings, hooks, MCP server lists or the SafetyCatch seal. Malware does this to stay on your machine and to remove your safeguards.',
+    fix: 'Make such changes yourself in an editor, then run "safetycatch-agent seal" again. If you did not ask for this change, treat the session as compromised.',
     surfaces: ['scan', 'hook'],
   },
   {

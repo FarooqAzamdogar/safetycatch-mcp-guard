@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
 // Command-line interface. `main` takes its inputs and outputs as parameters
@@ -158,7 +158,7 @@ function sealContext(parsed: Parsed, io: Io, forcedScope?: Scope): SealContext {
   const root = scope === 'project' ? loc.project : loc.home;
   if (root === null) throw new UsageError(MSG.nothingToSeal);
   const explicit = parsed.values.get('--seal-file');
-  const sealPath = explicit !== undefined ? resolve(io.cwd, explicit) : join(root, '.actionguard', 'agent-seal.json');
+  const sealPath = explicit !== undefined ? resolve(io.cwd, explicit) : join(root, '.safetycatch', 'agent-seal.json');
   const files = discover(loc, { includeCode: false });
   const servers: McpServer[] = [];
   const findings: AgentFinding[] = [];
@@ -196,7 +196,7 @@ async function cmdSeal(parsed: Parsed, io: Io): Promise<number> {
     probe = await runProbe(ctx, parsed, io);
     if (probe === null) return EXIT.usage;
   }
-  const key = io.env['AG_AGENT_SEAL_KEY'];
+  const key = io.env['SAFETYCATCH_AGENT_SEAL_KEY'];
   const seal = buildSeal({ scope: ctx.scope, projectDir: ctx.loc.project, files: ctx.files, servers: ctx.servers, key, ...(probe !== null ? { probes: probe.probes } : {}) });
   writeSeal(ctx.sealPath, seal);
   const sealedFiles = ctx.files.filter(isSealable).length;
@@ -235,7 +235,7 @@ async function cmdVerify(parsed: Parsed, io: Io): Promise<number> {
   }
   if (!read.ok) return fail(read.reason === 'missing' ? MSG.sealMissing(ctx.sealDisplay) : MSG.sealUnreadable(ctx.sealDisplay, read.detail), read.reason);
   const seal: Seal = read.seal;
-  const integrity = checkIntegrity(seal, io.env['AG_AGENT_SEAL_KEY'], parsed.values.get('--expect-digest'));
+  const integrity = checkIntegrity(seal, io.env['SAFETYCATCH_AGENT_SEAL_KEY'], parsed.values.get('--expect-digest'));
   if (integrity !== 'ok') return fail(integrityMessage(integrity), integrity);
   // The folder path is only a hint: the same repository lives at other paths on other machines and in CI.
   const otherFolder = seal.scope === 'project' && seal.projectId !== undefined && ctx.loc.project !== null && seal.projectId !== projectIdOf(ctx.loc.project);
@@ -280,8 +280,8 @@ async function cmdWatch(parsed: Parsed, io: Io): Promise<number> {
   const maxTicks = parsed.values.has('--max-ticks') ? seconds(parsed, '--max-ticks', 1, 1, 1_000_000) : Infinity;
   let seal: Seal | null = null;
   if (loc.home !== null) {
-    const read = readSeal(join(loc.home, '.actionguard', 'agent-seal.json'));
-    if (read.ok && checkIntegrity(read.seal, io.env['AG_AGENT_SEAL_KEY']) === 'ok') seal = read.seal;
+    const read = readSeal(join(loc.home, '.safetycatch', 'agent-seal.json'));
+    if (read.ok && checkIntegrity(read.seal, io.env['SAFETYCATCH_AGENT_SEAL_KEY']) === 'ok') seal = read.seal;
   }
   const watcher = new Watcher(loc, seal);
   io.stdout(`${MSG.watchStart(watcher.size, interval)}\n`);
@@ -323,7 +323,7 @@ async function cmdHook(parsed: Parsed, io: Io): Promise<number> {
     return EXIT.ok;
   }
   if (sub !== 'claude-pretooluse') throw new UsageError(MSG.unknownCommand(`hook ${sanitize(sub ?? '', 40)}`));
-  const failOpen = parsed.flags.has('--fail-open') || io.env['AG_AGENT_HOOK_FAIL_OPEN'] === '1';
+  const failOpen = parsed.flags.has('--fail-open') || io.env['SAFETYCATCH_AGENT_HOOK_FAIL_OPEN'] === '1';
   const options = { failOpen, onHigh: oneOf(parsed, '--on-high', ['deny', 'ask'] as const, 'deny'), onMedium: oneOf(parsed, '--on-medium', ['ask', 'allow'] as const, 'ask') };
   let text: string;
   try {
@@ -385,7 +385,7 @@ export async function main(argv: readonly string[], io: Io): Promise<number> {
         throw new UsageError(MSG.unknownCommand(sanitize(command, 40)));
     }
   } catch (err) {
-    const failOpen = argv.includes('--fail-open') || io.env['AG_AGENT_HOOK_FAIL_OPEN'] === '1';
+    const failOpen = argv.includes('--fail-open') || io.env['SAFETYCATCH_AGENT_HOOK_FAIL_OPEN'] === '1';
     if (err instanceof UsageError) {
       io.stderr(`${err.message}\n`);
       // A mis-configured hook must not silently allow shell commands.

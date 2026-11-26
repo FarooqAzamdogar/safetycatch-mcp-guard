@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
 // Claude Code PreToolUse hook.
@@ -179,7 +179,7 @@ function reasonText(prefix: string, findings: readonly HookFinding[]): string {
 }
 
 /**
- * True when checking this hook input needs actionguard-engine (shell commands, web and MCP tools,
+ * True when checking this hook input needs safetycatch-engine (shell commands, web and MCP tools,
  * writes to instruction files). Plain file reads and writes are checked with path rules only.
  * Unreadable input needs no engine either: it is blocked as it is.
  */

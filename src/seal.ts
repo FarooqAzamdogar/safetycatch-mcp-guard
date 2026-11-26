@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
 // The seal: a lock file with the SHA-256 of every discovered agent file and a
@@ -7,7 +7,7 @@
 //
 // Integrity: the seal carries a digest of its own content. Without a key this
 // is a checksum (it detects damage and careless edits, not an attacker who
-// rewrites the seal). With AG_AGENT_SEAL_KEY it is an HMAC, and with
+// rewrites the seal). With SAFETYCATCH_AGENT_SEAL_KEY it is an HMAC, and with
 // `verify --expect-digest` the digest is anchored outside the file.
 
 import { createHmac, timingSafeEqual } from 'node:crypto';
@@ -63,7 +63,7 @@ export interface SealInput {
   files: readonly DiscoveredFile[];
   servers: readonly McpServer[];
   probes?: ReadonlyMap<string, ProbeRecord>;
-  /** Secret for HMAC signing (AG_AGENT_SEAL_KEY). */
+  /** Secret for HMAC signing (SAFETYCATCH_AGENT_SEAL_KEY). */
   key?: string | undefined;
   now?: Date;
 }

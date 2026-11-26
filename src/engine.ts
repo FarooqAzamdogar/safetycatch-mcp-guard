@@ -1,7 +1,7 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
-// Lazy access to actionguard-engine.
+// Lazy access to safetycatch-engine.
 //
 // The engine is the largest part of this tool (a 680 KB chunk of the build).
 // The Claude Code hook runs before every tool call, and most of those calls
@@ -10,13 +10,13 @@
 // engine is loaded only when a command really needs it: `await loadEngine()`
 // once, then `engine()` anywhere in synchronous code.
 
-type Engine = typeof import('actionguard-engine');
+type Engine = typeof import('safetycatch-engine');
 
 let loaded: Engine | undefined;
 
 /** Load the engine (once). Call this before any code path that uses `engine()`. */
 export async function loadEngine(): Promise<Engine> {
-  loaded ??= await import('actionguard-engine');
+  loaded ??= await import('safetycatch-engine');
   return loaded;
 }
 
@@ -26,6 +26,6 @@ export async function loadEngine(): Promise<Engine> {
  * silent "safe".
  */
 export function engine(): Engine {
-  if (loaded === undefined) throw new Error('actionguard-engine is not loaded; call loadEngine() first');
+  if (loaded === undefined) throw new Error('safetycatch-engine is not loaded; call loadEngine() first');
   return loaded;
 }

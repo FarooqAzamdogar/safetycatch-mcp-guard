@@ -7,9 +7,9 @@ on:
 permissions:
   contents: read
 
-# Assumption: actionguard-engine lives in a sibling repository of the same
+# Assumption: safetycatch-engine lives in a sibling repository of the same
 # owner. Both are checked out side by side so that the dependency
-# "link:../actionguard-engine" resolves, and the engine is built first.
+# "link:../safetycatch-engine" resolves, and the engine is built first.
 jobs:
   check:
     name: Node ${{ matrix.node }} on ${{ matrix.os }}
@@ -22,36 +22,36 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: actionguard-agent
+          path: safetycatch-mcp-guard
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: ${{ github.repository_owner }}/actionguard-engine
-          path: actionguard-engine
+          repository: ${{ github.repository_owner }}/safetycatch-engine
+          path: safetycatch-engine
           persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          package_json_file: actionguard-agent/package.json
+          package_json_file: safetycatch-mcp-guard/package.json
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ matrix.node }}
           cache: pnpm
           cache-dependency-path: |
-            actionguard-agent/pnpm-lock.yaml
-            actionguard-engine/pnpm-lock.yaml
+            safetycatch-mcp-guard/pnpm-lock.yaml
+            safetycatch-engine/pnpm-lock.yaml
       - name: Build the engine
-        working-directory: actionguard-engine
+        working-directory: safetycatch-engine
         run: |
           pnpm install --frozen-lockfile
           pnpm run build
       - name: Install
-        working-directory: actionguard-agent
+        working-directory: safetycatch-mcp-guard
         run: pnpm install --frozen-lockfile
       - name: Check (typecheck, tests, build)
-        working-directory: actionguard-agent
+        working-directory: safetycatch-mcp-guard
         run: pnpm run check
       - name: Audit runtime dependencies
-        working-directory: actionguard-agent
+        working-directory: safetycatch-mcp-guard
         run: pnpm audit --prod
 
   knip:
@@ -60,31 +60,31 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: actionguard-agent
+          path: safetycatch-mcp-guard
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: ${{ github.repository_owner }}/actionguard-engine
-          path: actionguard-engine
+          repository: ${{ github.repository_owner }}/safetycatch-engine
+          path: safetycatch-engine
           persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          package_json_file: actionguard-agent/package.json
+          package_json_file: safetycatch-mcp-guard/package.json
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
           cache: pnpm
           cache-dependency-path: |
-            actionguard-agent/pnpm-lock.yaml
-            actionguard-engine/pnpm-lock.yaml
+            safetycatch-mcp-guard/pnpm-lock.yaml
+            safetycatch-engine/pnpm-lock.yaml
       - name: Build the engine
-        working-directory: actionguard-engine
+        working-directory: safetycatch-engine
         run: |
           pnpm install --frozen-lockfile
           pnpm run build
       - name: Install
-        working-directory: actionguard-agent
+        working-directory: safetycatch-mcp-guard
         run: pnpm install --frozen-lockfile
       - name: Knip
-        working-directory: actionguard-agent
+        working-directory: safetycatch-mcp-guard
         run: pnpm run knip

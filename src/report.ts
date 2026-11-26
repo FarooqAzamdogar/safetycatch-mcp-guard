@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
 // Output: plain text (readable without colour), JSON and SARIF 2.1.0.
@@ -115,7 +115,7 @@ export function scanSarif(result: ScanResult): Record<string, unknown> {
       level: SARIF_LEVEL[f.severity],
       message: { text: message },
       locations: [{ physicalLocation: { artifactLocation: sarifUri(f.file), ...(f.line !== undefined ? { region: { startLine: f.line } } : {}) } }],
-      partialFingerprints: { 'actionguard/v1': `${f.ruleId}:${f.file}:${f.subject ?? ''}` },
+      partialFingerprints: { 'safetycatch/v1': `${f.ruleId}:${f.file}:${f.subject ?? ''}` },
       properties: { severity: f.severity, agent: f.agent, scope: f.scope },
     };
   });

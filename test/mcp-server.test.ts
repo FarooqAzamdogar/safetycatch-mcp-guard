@@ -1,7 +1,7 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
-// `ag-agent mcp`: JSON-RPC handshake and tool calls, for the stateless
+// `safetycatch-agent mcp`: JSON-RPC handshake and tool calls, for the stateless
 // 2026-07-28 revision and for clients that still use the initialize handshake.
 
 import assert from 'node:assert/strict';
@@ -39,7 +39,7 @@ describe('MCP server: modern requests (2026-07-28)', () => {
     assert.equal(typeof r?.result?.['instructions'], 'string');
     assert.equal(typeof r?.result?.['ttlMs'], 'number');
     assert.equal(r?.result?.['cacheScope'], 'public');
-    assert.equal((r?.result?.['_meta'] as Record<string, { name: string }>)['io.modelcontextprotocol/serverInfo']?.name, 'actionguard-agent');
+    assert.equal((r?.result?.['_meta'] as Record<string, { name: string }>)['io.modelcontextprotocol/serverInfo']?.name, 'safetycatch-mcp-guard');
   });
 
   test('tools/list works without any handshake and lists the three checks in a fixed order', () => {
@@ -116,7 +116,7 @@ describe('MCP server: legacy handshake (2025-11-25 and earlier)', () => {
     const init = send({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'old-client', version: '0.9' } } }, state);
     assert.equal(init?.result?.['protocolVersion'], '2025-06-18');
     assert.deepEqual(init?.result?.['capabilities'], { tools: {} });
-    assert.equal((init?.result?.['serverInfo'] as { name: string }).name, 'actionguard-agent');
+    assert.equal((init?.result?.['serverInfo'] as { name: string }).name, 'safetycatch-mcp-guard');
     assert.equal(send({ jsonrpc: '2.0', method: 'notifications/initialized' }, state), null);
     const list = send({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} }, state);
     assert.equal((list?.result?.['tools'] as unknown[]).length, TOOLS.length);
@@ -217,8 +217,8 @@ describe('MCP server: streams', () => {
     assert.ok(replies.every((r) => r.error === undefined));
   });
 
-  test('end to end: our own probe client lists the tools of "ag-agent mcp" (and calls none)', async () => {
-    const result = await probeServer(serverDef('actionguard', process.execPath, [BIN, 'mcp']), { timeoutMs: 60_000 });
+  test('end to end: our own probe client lists the tools of "safetycatch-agent mcp" (and calls none)', async () => {
+    const result = await probeServer(serverDef('safetycatch', process.execPath, [BIN, 'mcp']), { timeoutMs: 60_000 });
     assert.equal(result.record.status, 'ok', result.record.error);
     assert.equal(result.record.era, 'modern');
     assert.equal(result.record.protocolVersion, '2026-07-28');

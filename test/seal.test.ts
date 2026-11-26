@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 
 import assert from 'node:assert/strict';
@@ -23,7 +23,7 @@ function sealedHome(): Fixture {
   return fixture({ home: HOME_FILES });
 }
 
-const sealPathOf = (fx: Fixture): string => join(fx.home, '.actionguard', 'agent-seal.json');
+const sealPathOf = (fx: Fixture): string => join(fx.home, '.safetycatch', 'agent-seal.json');
 const seal = (fx: Fixture, env: Record<string, string> = {}) => runCli(['seal', '--home', fx.home], { env, cwd: fx.home });
 const verify = (fx: Fixture, extra: string[] = [], env: Record<string, string> = {}) => runCli(['verify', '--home', fx.home, ...extra], { env, cwd: fx.home });
 
@@ -32,7 +32,7 @@ describe('seal and verify: round trip', () => {
     const fx = sealedHome();
     const sealed = await seal(fx);
     assert.equal(sealed.code, 0);
-    assert.match(sealed.stdout, /Seal written to ~\/\.actionguard\/agent-seal\.json: 4 file\(s\), 2 MCP server definition\(s\)/);
+    assert.match(sealed.stdout, /Seal written to ~\/\.safetycatch\/agent-seal\.json: 4 file\(s\), 2 MCP server definition\(s\)/);
     assert.match(sealed.stdout, /Seal digest: [0-9a-f]{64}/);
     assert.match(sealed.stdout, /not signed/);
     const verified = await verify(fx);
@@ -183,13 +183,13 @@ describe('seal integrity and tampering', () => {
 
   test('a signed seal needs the same key', async () => {
     const fx = sealedHome();
-    const sealed = await seal(fx, { AG_AGENT_SEAL_KEY: 'correct horse battery staple' });
-    assert.match(sealed.stdout, /signed with your AG_AGENT_SEAL_KEY/);
-    assert.equal((await verify(fx, [], { AG_AGENT_SEAL_KEY: 'correct horse battery staple' })).code, 0);
+    const sealed = await seal(fx, { SAFETYCATCH_AGENT_SEAL_KEY: 'correct horse battery staple' });
+    assert.match(sealed.stdout, /signed with your SAFETYCATCH_AGENT_SEAL_KEY/);
+    assert.equal((await verify(fx, [], { SAFETYCATCH_AGENT_SEAL_KEY: 'correct horse battery staple' })).code, 0);
     const noKey = await verify(fx);
     assert.equal(noKey.code, 3);
-    assert.match(noKey.stderr, /AG_AGENT_SEAL_KEY is not set/);
-    const wrongKey = await verify(fx, [], { AG_AGENT_SEAL_KEY: 'something else' });
+    assert.match(noKey.stderr, /SAFETYCATCH_AGENT_SEAL_KEY is not set/);
+    const wrongKey = await verify(fx, [], { SAFETYCATCH_AGENT_SEAL_KEY: 'something else' });
     assert.equal(wrongKey.code, 3);
     assert.match(wrongKey.stderr, /signature does not match/);
     // re-sealing without the key produces an unsigned seal, which the key holder notices
@@ -219,7 +219,7 @@ describe('seal integrity and tampering', () => {
     const fx = sealedHome();
     const r = await verify(fx);
     assert.equal(r.code, 3);
-    assert.match(r.stderr, /No seal found at ~\/\.actionguard\/agent-seal\.json\. Run "ag-agent seal" first\./);
+    assert.match(r.stderr, /No seal found at ~\/\.safetycatch\/agent-seal\.json\. Run "safetycatch-agent seal" first\./);
     assert.equal(JSON.parse((await verify(fx, ['--json'])).stdout).sealProblem, 'missing');
   });
 
@@ -233,7 +233,7 @@ describe('seal integrity and tampering', () => {
   ] as const) {
     test(`an unusable seal (${name}): exit 3, no crash`, async () => {
       const fx = sealedHome();
-      writeTree(fx.home, { '.actionguard/agent-seal.json': content });
+      writeTree(fx.home, { '.safetycatch/agent-seal.json': content });
       const r = await verify(fx);
       assert.equal(r.code, 3);
       assert.match(r.stderr, /cannot be used/);
@@ -259,8 +259,8 @@ describe('project seals (for repositories, CI and git hooks)', () => {
     const fx = fixture({ home: HOME_FILES, project: projectFiles });
     const sealed = await runCli(['seal', '--project', fx.project], { cwd: fx.project });
     assert.equal(sealed.code, 0);
-    assert.match(sealed.stdout, /Seal written to \.\/\.actionguard\/agent-seal\.json: 3 file\(s\), 1 MCP server definition\(s\)/);
-    assert.equal(existsSync(join(fx.project, '.actionguard', 'agent-seal.json')), true);
+    assert.match(sealed.stdout, /Seal written to \.\/\.safetycatch\/agent-seal\.json: 3 file\(s\), 1 MCP server definition\(s\)/);
+    assert.equal(existsSync(join(fx.project, '.safetycatch', 'agent-seal.json')), true);
     assert.equal(existsSync(sealPathOf(fx)), false);
     assert.equal((await runCli(['verify', '--project', fx.project], { cwd: fx.project })).code, 0);
     // project code such as package.json is not part of the seal
@@ -278,7 +278,7 @@ describe('project seals (for repositories, CI and git hooks)', () => {
     const elsewhere = join(tempDir(), 'seals', 'app.json');
     assert.equal((await runCli(['seal', '--project', fx.project, '--seal-file', elsewhere], { cwd: fx.project })).code, 0);
     assert.equal(existsSync(elsewhere), true);
-    assert.equal((await runCli(['verify', '--seal-file', elsewhere], { cwd: fx.project, env: { AG_AGENT_HOME: fx.home } })).code, 0);
+    assert.equal((await runCli(['verify', '--seal-file', elsewhere], { cwd: fx.project, env: { SAFETYCATCH_AGENT_HOME: fx.home } })).code, 0);
     // the same repository in another folder (another machine, CI) verifies fine
     const clone = fixture({ project: projectFiles });
     assert.equal((await runCli(['verify', '--project', clone.project, '--seal-file', elsewhere], { cwd: clone.project })).code, 0);

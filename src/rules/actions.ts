@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0 (patterns: CC-BY-4.0)
 //
 // Agent-specific action rules. The engine's analyzeCommand knows paste-and-run
@@ -99,7 +99,7 @@ const SECURITY_OFF: ReadonlyArray<readonly [RegExp, string]> = [
 
 /** Files that control an agent: settings, hooks, MCP server lists, and this tool's seal. */
 const AGENT_CONFIG_RE =
-  /(?:\.claude\/(?:settings(?:\.local)?\.json|hooks\/|\.credentials\.json)|(?:^|[\s/"'=<>:])\.claude\.json\b|(?:^|[\s/"'=<>:])\.mcp\.json\b|\.cursor\/(?:mcp|hooks|cli-config|cli)\.json|\.vscode\/(?:mcp|settings)\.json|claude_desktop_config\.json|\.codex\/(?:config\.toml|hooks\.json)|\.gemini\/settings\.json|\.codeium\/windsurf\/mcp_config\.json|\.devin\/mcp_config(?:\.local)?\.json|\.config\/devin\/mcp_config\.json|\.kiro\/settings\/mcp\.json|\.copilot\/mcp-config\.json|\.actionguard\/|agent-seal\.json|managed-settings\.json|managed-mcp\.json)/;
+  /(?:\.claude\/(?:settings(?:\.local)?\.json|hooks\/|\.credentials\.json)|(?:^|[\s/"'=<>:])\.claude\.json\b|(?:^|[\s/"'=<>:])\.mcp\.json\b|\.cursor\/(?:mcp|hooks|cli-config|cli)\.json|\.vscode\/(?:mcp|settings)\.json|claude_desktop_config\.json|\.codex\/(?:config\.toml|hooks\.json)|\.gemini\/settings\.json|\.codeium\/windsurf\/mcp_config\.json|\.devin\/mcp_config(?:\.local)?\.json|\.config\/devin\/mcp_config\.json|\.kiro\/settings\/mcp\.json|\.copilot\/mcp-config\.json|\.safetycatch\/|agent-seal\.json|managed-settings\.json|managed-mcp\.json)/;
 
 /** Places that run code automatically. */
 const PERSISTENCE_PATH_RE =

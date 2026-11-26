@@ -1,6 +1,6 @@
 # Threat model
 
-What actionguard-agent protects, from whom, where it trusts input, and what it does not try to do.
+What safetycatch-mcp-guard protects, from whom, where it trusts input, and what it does not try to do.
 
 ## What we protect
 
@@ -24,7 +24,7 @@ What actionguard-agent protects, from whom, where it trusts input, and what it d
 - **Files on disk are untrusted input**: project files, user-level agent files (they may have been tampered with), `node_modules`, and the seal file. They are parsed with size, depth and node limits, never executed, never used to build a path outside their base folder.
 - **MCP server output is untrusted input**: everything a probed server prints is parsed with limits (line, total size, tool count, page count, time). Descriptions are scanned, hashed and printed only after sanitising.
 - **Hook input is untrusted input**: the JSON from Claude Code contains model-chosen text. It is parsed with limits and never interpolated into a shell.
-- **The engine** (`actionguard-engine`) is trusted code from the same suite.
+- **The engine** (`safetycatch-engine`) is trusted code from the same suite.
 - **The terminal is a boundary too**: everything printed goes through `sanitize` (control, invisible and bidi characters become `<U+XXXX>`), so a file cannot repaint the screen or hide part of a warning.
 
 ## Specific threats and how they are handled
@@ -58,11 +58,11 @@ Residual risk: bugs. The parsers are small and tested with malformed input, but 
 
 The seal lives on the same disk as the files it describes. An attacker who can change agent files can usually also change the seal.
 
-- The seal carries a SHA-256 digest of its own content. This detects damage and naive edits (changing one recorded hash), not a careful attacker, who can recompute the digest or simply run `ag-agent seal` again.
+- The seal carries a SHA-256 digest of its own content. This detects damage and naive edits (changing one recorded hash), not a careful attacker, who can recompute the digest or simply run `safetycatch-agent seal` again.
 - **Anchoring outside the file**: `seal` prints the digest, and `verify --expect-digest <digest>` fails when the seal is not exactly the one that was created. Keeping the digest off the machine (password manager, CI secret, another device) turns the seal into tamper evidence.
-- **Keyed seal**: with `AG_AGENT_SEAL_KEY`, the digest is an HMAC-SHA-256. Without the key an attacker cannot create a seal that verifies; re-sealing without the key yields an unsigned seal, which `verify` with the key rejects. The key must not be stored where the attacker can read it (an environment variable in a shell profile is not a safe place against local malware).
+- **Keyed seal**: with `SAFETYCATCH_AGENT_SEAL_KEY`, the digest is an HMAC-SHA-256. Without the key an attacker cannot create a seal that verifies; re-sealing without the key yields an unsigned seal, which `verify` with the key rejects. The key must not be stored where the attacker can read it (an environment variable in a shell profile is not a safe place against local malware).
 - A project seal that is committed to git inherits git's history and review.
-- The Claude Code hook refuses agent writes to `.actionguard/` and `agent-seal.json`.
+- The Claude Code hook refuses agent writes to `.safetycatch/` and `agent-seal.json`.
 - The seal is parsed as untrusted input with the same limits as any other file and never contains secrets or file contents.
 
 Residual risk: against malware running as the same user, with no external digest and no protected key, the seal is a checksum, not a signature. Removing the seal file altogether is reported by `verify` (exit code 3) but is still possible. Anchoring seals outside the machine automatically is on the roadmap.

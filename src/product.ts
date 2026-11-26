@@ -1,14 +1,14 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
 // The product name lives here (and in package.json and the README title) so a
 // rename is a search-and-replace.
 
-export const PRODUCT_NAME = 'actionguard-agent';
-export const CLI_NAME = 'ag-agent';
+export const PRODUCT_NAME = 'safetycatch-mcp-guard';
+export const CLI_NAME = 'safetycatch-agent';
 export const VERSION = '0.1.0';
-export const SEAL_SCHEMA = 'actionguard-agent-seal/1';
-export const INFO_URL = 'https://github.com/actionguard/actionguard-agent';
+export const SEAL_SCHEMA = 'safetycatch-mcp-guard-seal/1';
+export const INFO_URL = 'https://github.com/safetycatch/safetycatch-mcp-guard';
 
 /** Exit codes shared by every command (same scale as the engine CLI). */
 export const EXIT = {

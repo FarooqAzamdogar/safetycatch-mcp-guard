@@ -1,7 +1,7 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
-// Entry point of the built `ag-agent` command (dist/ag-agent.mjs). It turns on
+// Entry point of the built `safetycatch-agent` command (dist/safetycatch-agent.mjs). It turns on
 // Node's on-disk compile cache, so every start after the first reuses the
 // compiled CLI (and, when a command needs it, the compiled engine) instead of
 // compiling them again, and then loads the CLI (src/bin.ts). This matters most

@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
 // Generate docs/RULES.md from the rule catalog:  pnpm run docs:rules
@@ -30,9 +30,9 @@ export function renderRulesDoc(): string {
     '',
     '<!-- Generated from src/rules/catalog.ts by "pnpm run docs:rules". Do not edit by hand. -->',
     '',
-    `actionguard-agent has ${RULES.length} rules. Each one is declarative data in \`src/rules/catalog.ts\`: an id, a severity, a plain-language title, an explanation, fix advice and the places where it applies. Detection code refers to rules only by id.`,
+    `safetycatch-mcp-guard has ${RULES.length} rules. Each one is declarative data in \`src/rules/catalog.ts\`: an id, a severity, a plain-language title, an explanation, fix advice and the places where it applies. Detection code refers to rules only by id.`,
     '',
-    'Severity scale (shared by the whole ActionGuard suite): `low`, `medium`, `high`, `critical`. Rules marked *dynamic* take their severity from the engine verdict (`analyzeCommand`, `analyzeUrl`) or from where the file lives (a project file is treated more strictly than your own).',
+    'Severity scale (shared by the whole SafetyCatch suite): `low`, `medium`, `high`, `critical`. Rules marked *dynamic* take their severity from the engine verdict (`analyzeCommand`, `analyzeUrl`) or from where the file lives (a project file is treated more strictly than your own).',
     '',
     'Where a rule applies: `scan` (static check of files), `--probe` (tool descriptions and instructions returned by a started MCP server), Claude Code hook (live tool calls).',
     '',

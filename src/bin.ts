@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0
 //
 // Process entry point: wires the real terminal, environment and signals to
@@ -15,7 +15,7 @@ import { EXIT } from './product.ts';
 
 const argv = process.argv.slice(2);
 const hook = isHookInvocation(argv);
-const failOpen = argv.includes('--fail-open') || process.env['AG_AGENT_HOOK_FAIL_OPEN'] === '1';
+const failOpen = argv.includes('--fail-open') || process.env['SAFETYCATCH_AGENT_HOOK_FAIL_OPEN'] === '1';
 
 /** Exit code for a crash: the hook must block (2), everything else reports an internal error. */
 const crashCode = hook ? (failOpen ? EXIT.ok : EXIT.block) : EXIT.internal;
@@ -44,7 +44,7 @@ function confirm(question: string): Promise<boolean> {
 }
 
 /**
- * The script Node was started with (dist/ag-agent.mjs, or src/bin.ts when run
+ * The script Node was started with (dist/safetycatch-agent.mjs, or src/bin.ts when run
  * from source), with symbolic links resolved. `hook print-config` writes it
  * into the hook command, so it must name the launcher, not the bundle chunk
  * this module is built into.
@@ -78,7 +78,7 @@ const io: Io = {
 };
 
 process.on('uncaughtException', () => {
-  process.stderr.write('actionguard-agent: internal error\n');
+  process.stderr.write('safetycatch-mcp-guard: internal error\n');
   process.exit(crashCode);
 });
 
@@ -87,7 +87,7 @@ main(argv, io).then(
     process.exitCode = code;
   },
   () => {
-    process.stderr.write('actionguard-agent: internal error\n');
+    process.stderr.write('safetycatch-mcp-guard: internal error\n');
     process.exitCode = crashCode;
   },
 );

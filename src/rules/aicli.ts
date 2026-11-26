@@ -1,4 +1,4 @@
-// Copyright 2026 The ActionGuard Authors
+// Copyright 2026 The SafetyCatch Authors
 // SPDX-License-Identifier: Apache-2.0 (flag table: CC-BY-4.0)
 //
 // Detection of AI coding CLIs being started by scripts, and of the flags that

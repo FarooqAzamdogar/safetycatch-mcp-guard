@@ -1,6 +1,6 @@
 # Rules and data
 
-The files in this folder, the AI CLI flag table in `aicli.ts` and the agent file registry in `../agents/registry.ts` hold the detection knowledge of actionguard-agent:
+The files in this folder, the AI CLI flag table in `aicli.ts` and the agent file registry in `../agents/registry.ts` hold the detection knowledge of safetycatch-mcp-guard:
 
 | File | Content |
 |---|---|
@@ -13,7 +13,7 @@ The files in this folder, the AI CLI flag table in `aicli.ts` and the agent file
 
 ## License
 
-The **rule texts, patterns, flag table and registry data** are licensed under the Creative Commons Attribution 4.0 International license (**CC-BY-4.0**, <https://creativecommons.org/licenses/by/4.0/>). You may reuse them in other tools, including commercial ones, with attribution to "The ActionGuard Authors".
+The **rule texts, patterns, flag table and registry data** are licensed under the Creative Commons Attribution 4.0 International license (**CC-BY-4.0**, <https://creativecommons.org/licenses/by/4.0/>). You may reuse them in other tools, including commercial ones, with attribution to "The SafetyCatch Authors".
 
 The **code** that applies them is licensed under Apache-2.0 like the rest of the repository.
 
