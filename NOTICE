@@ -1,0 +1,56 @@
+actionguard-agent
+Copyright 2026 The ActionGuard Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+The rule catalog (ids, titles, explanations, fix advice), the detection
+patterns in src/rules/, the AI CLI flag table and the agent file registry in
+src/agents/registry.ts are licensed under the Creative Commons Attribution 4.0
+International license (CC-BY-4.0), https://creativecommons.org/licenses/by/4.0/
+(see src/rules/README.md).
+
+Third-party components
+----------------------
+
+actionguard-engine 0.1.0 (runtime dependency; included in the built bundle)
+  Copyright 2026 The ActionGuard Authors
+  License: Apache-2.0 (rules and data: CC-BY-4.0)
+
+tldts and tldts-core 7.6.0 (dependency of actionguard-engine; included in the built bundle)
+  Copyright (c) 2017 Thomas Parisot, 2018 Remi Berson
+  License: MIT - https://github.com/remusao/tldts
+
+Public Suffix List data (embedded in tldts)
+  Source: https://publicsuffix.org/ - maintained by the Mozilla Foundation and contributors
+  License: Mozilla Public License 2.0 - https://mozilla.org/MPL/2.0/
+
+Apache License 2.0 text
+  Obtained from https://www.apache.org/licenses/LICENSE-2.0.txt
+
+Specifications and documentation
+--------------------------------
+
+Implemented from public specifications and documentation; no third-party code
+or text is copied:
+
+  Model Context Protocol specification, revision 2026-07-28 (and the
+  initialize handshake of 2025-11-25 and earlier)
+    https://modelcontextprotocol.io/specification/2026-07-28
+  JSON-RPC 2.0 - https://www.jsonrpc.org/specification
+  SARIF 2.1.0 (OASIS) - https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html
+  Claude Code hooks, settings, permissions and MCP documentation
+    https://code.claude.com/docs/en/hooks
+  TOML 1.0 - https://toml.io/en/v1.0.0 (subset)
+  YAML 1.2 - https://yaml.org/spec/1.2.2/ (subset)
+  Windows command-line quoting as used by the cross-spawn package (MIT),
+  re-implemented in src/probe.ts
+
+File locations and command-line flags of third-party agents are facts taken
+from the vendors' documentation, linked per entry in docs/SUPPORTED_AGENTS.md.
+Product names (Claude Code, Claude Desktop, Cursor, Visual Studio Code, GitHub
+Copilot, Windsurf, Devin, Gemini CLI, Codex, Kiro, Amazon Q and others) belong
+to their owners and are used only to identify the files this tool reads.
+
+Attack descriptions that motivated rules (tool poisoning and rug pulls:
+Invariant Labs; lethal trifecta: Simon Willison; rules-file backdoor: Pillar
+Security; s1ngularity: Wiz and others; variation-selector smuggling: Paul
+Butler) belong to their authors; no text or data from them is bundled.

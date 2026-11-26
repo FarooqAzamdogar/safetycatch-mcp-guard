@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tgz
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.vscode/
+.idea/
+# never commit a real seal by accident from the tool's own repo
+agent-seal.json
