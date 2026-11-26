@@ -39,7 +39,7 @@ export interface HookOptions {
   onMedium?: 'ask' | 'allow';
 }
 
-export interface HookFinding {
+interface HookFinding {
   ruleId: string;
   severity: RiskLevel;
   title: string;
@@ -124,7 +124,7 @@ function inputStrings(value: unknown, out: string[], depth = 0): void {
 }
 
 /** Findings for one tool call. Throws only on malformed tool input for shell tools. */
-export function inspectToolCall(toolName: string, input: JsonObject): HookFinding[] {
+function inspectToolCall(toolName: string, input: JsonObject): HookFinding[] {
   if (SHELL_TOOLS.has(toolName)) {
     const command = getString(input, 'command');
     if (command === undefined) throw new Error('shell tool call without a command');

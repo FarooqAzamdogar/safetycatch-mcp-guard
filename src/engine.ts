@@ -3,12 +3,12 @@
 //
 // Lazy access to actionguard-engine.
 //
-// Importing the engine is the slowest part of starting this tool (it compiles
-// several hundred Unicode-aware regular expressions when it loads). The Claude
-// Code hook runs before every tool call, and most of those calls (reading and
-// editing ordinary files) need no engine at all. So the engine is loaded only
-// when a command really needs it: `await loadEngine()` once, then `engine()`
-// anywhere in synchronous code.
+// The engine is the largest part of this tool (a 680 KB chunk of the build).
+// The Claude Code hook runs before every tool call, and most of those calls
+// (reading and editing ordinary files) need no engine at all; skipping it saves
+// about 18 ms per call on the development laptop (docs/PERFORMANCE.md). So the
+// engine is loaded only when a command really needs it: `await loadEngine()`
+// once, then `engine()` anywhere in synchronous code.
 
 type Engine = typeof import('actionguard-engine');
 
@@ -18,11 +18,6 @@ let loaded: Engine | undefined;
 export async function loadEngine(): Promise<Engine> {
   loaded ??= await import('actionguard-engine');
   return loaded;
-}
-
-/** True once `loadEngine()` has finished. */
-export function engineLoaded(): boolean {
-  return loaded !== undefined;
 }
 
 /**

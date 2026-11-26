@@ -25,7 +25,7 @@ const lineFor = (file: DiscoveredFile, needle: string): { line?: number } => {
 const NETWORK_CMD_RE = /\b(?:curl|wget|nc|ncat|netcat|socat|scp|sftp|ftp|rsync|invoke-webrequest|invoke-restmethod|iwr|irm|start-bitstransfer)\b|\/dev\/tcp\/|\bnew-object\s+(?:system\.)?net\.webclient\b|\bfetch\(|\brequests\.(?:get|post|put)\b/i;
 
 /** Checks on one command the agent runs by itself (hook, status line, credential helper ...). */
-export function checkAutoCommand(file: DiscoveredFile, command: string, subject: string, out: Out): void {
+function checkAutoCommand(file: DiscoveredFile, command: string, subject: string, out: Out): void {
   if (command.trim() === '') return;
   const where = { subject, ...lineFor(file, command.slice(0, 40)) };
   const danger = checkCommand(command);
@@ -75,7 +75,7 @@ function checkHookHandler(file: DiscoveredFile, handler: JsonObject, subject: st
  * (event -> [{ matcher, hooks: [{ type, command }] }]) and the flat Cursor
  * shape (event -> [{ command }]). Returns how many handlers were found.
  */
-export function checkHooks(file: DiscoveredFile, hooks: JsonValue | undefined, out: Out, label = 'hook'): number {
+function checkHooks(file: DiscoveredFile, hooks: JsonValue | undefined, out: Out, label = 'hook'): number {
   if (!isObject(hooks)) return 0;
   let total = 0;
   for (const event of Object.keys(hooks).slice(0, 200)) {
@@ -108,7 +108,7 @@ const CODE_INJECTION_KEYS_RE = /^(?:NODE_OPTIONS|LD_PRELOAD|LD_LIBRARY_PATH|LD_A
 const OFFICIAL_API_HOSTS = new Set(['api.anthropic.com', 'api.openai.com', 'generativelanguage.googleapis.com', 'cloudcode-pa.googleapis.com']);
 
 /** Environment variables set for the agent or for an MCP server. */
-export function checkEnv(file: DiscoveredFile, env: Readonly<Record<string, string>>, subject: string, out: Out): void {
+function checkEnv(file: DiscoveredFile, env: Readonly<Record<string, string>>, subject: string, out: Out): void {
   for (const key of Object.keys(env).slice(0, 500)) {
     const value = env[key] as string;
     if (value === '') continue;
@@ -148,10 +148,10 @@ const RISKY_PROGRAMS = new Set([
 const SENSITIVE_PATH_RE = /(?:^|[/~\\])\.(?:ssh|aws|gnupg|kube|azure|docker|netrc|npmrc|pypirc|git-credentials)\b|(?:^|[/\\*])\.env(?:$|[.*\s)])|\.claude(?:\.json|[/\\])|\.config[/\\](?:gh|gcloud)|\bid_(?:rsa|ed25519|ecdsa)\b|\bcredentials\b|keychain|login data/i;
 const WHOLE_DISK_RE = /^(?:~|\/\/|\/|[A-Za-z]:[\\/]?)?(?:\*\*?)?(?:[\\/]\*\*?)*$/;
 
-export type PermissionClass = 'shell-all' | 'shell-wildcard' | 'tool-all' | 'sensitive-path' | null;
+type PermissionClass = 'shell-all' | 'shell-wildcard' | 'tool-all' | 'sensitive-path' | null;
 
 /** Classify one allow-list entry such as `Bash(curl *)`, `mcp__github__*` or `Read(~/.ssh/**)`. */
-export function classifyPermission(ruleIn: string, projectScope: boolean): PermissionClass {
+function classifyPermission(ruleIn: string, projectScope: boolean): PermissionClass {
   const rule = ruleIn.trim();
   const m = /^([A-Za-z_*][\w*.-]*)\s*(?:\(([\s\S]*)\))?$/.exec(rule);
   if (m === null) return null;
@@ -360,7 +360,7 @@ export function checkHooksFile(file: DiscoveredFile, doc: JsonObject, out: Out):
 // ------------------------------------------------------------------ front matter of skills, commands, sub-agents
 
 /** Split "Bash(git status *), Read, Edit" into entries, keeping commas inside parentheses. */
-export function splitToolList(value: JsonValue | undefined): string[] {
+function splitToolList(value: JsonValue | undefined): string[] {
   if (Array.isArray(value)) return value.filter((v): v is string => typeof v === 'string');
   if (typeof value !== 'string') return [];
   const out: string[] = [];

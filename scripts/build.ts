@@ -1,9 +1,12 @@
 // Copyright 2026 The ActionGuard Authors
 // SPDX-License-Identifier: Apache-2.0
 //
-// Bundle the CLI into dist/ag-agent.mjs plus a lazily loaded chunk for the
-// engine. Start-up time matters: the Claude Code hook runs before every tool
-// call.
+// Bundle the CLI. dist/ag-agent.mjs is a small launcher (src/launcher.ts) that
+// turns on Node's compile cache and then imports the CLI (src/bin.ts), which
+// esbuild writes to its own chunk so it is compiled after the cache is on. The
+// engine is a second chunk, loaded only when a command needs it (see
+// src/engine.ts): the Claude Code hook runs before every tool call and answers
+// most of them (reading and editing ordinary files) without it.
 import { build } from 'esbuild';
 import { existsSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -13,11 +16,9 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 if (existsSync(`${root}dist`)) rmSync(`${root}dist`, { recursive: true, force: true });
 
 await build({
-  entryPoints: { 'ag-agent': `${root}src/bin.ts` },
+  entryPoints: { 'ag-agent': `${root}src/launcher.ts` },
   outdir: `${root}dist`,
   outExtension: { '.js': '.mjs' },
-  // The engine goes into its own chunk and is loaded only when a command needs it
-  // (see src/engine.ts); the hook answers most tool calls without it.
   splitting: true,
   chunkNames: 'chunks/[name]-[hash]',
   bundle: true,

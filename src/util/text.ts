@@ -34,7 +34,7 @@ export function isInvisibleCodePoint(cp: number): boolean {
   );
 }
 
-export function codePointLabel(cp: number): string {
+function codePointLabel(cp: number): string {
   return `<U+${cp.toString(16).toUpperCase().padStart(4, '0')}>`;
 }
 
@@ -66,7 +66,7 @@ export function sanitize(value: unknown, max = 160): string {
 }
 
 /** Replace anything that looks like a credential with `[REDACTED:<type>]`. */
-export function redact(text: string): string {
+function redact(text: string): string {
   if (text.length === 0) return text;
   try {
     return engine().scanSecrets(text).redacted;

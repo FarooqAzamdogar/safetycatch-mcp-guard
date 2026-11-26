@@ -39,7 +39,7 @@ const MAX_OUTPUT_BYTES = 8 * 1024 * 1024;
 const MAX_TOOLS = 1000;
 const MAX_PAGES = 50;
 
-export interface ProbedTool {
+interface ProbedTool {
   name: string;
   description: string;
 }

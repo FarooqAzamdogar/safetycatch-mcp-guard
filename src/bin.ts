@@ -2,8 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // Process entry point: wires the real terminal, environment and signals to
-// `main`. All logic lives in cli.ts.
+// `main`. All logic lives in cli.ts. The built command starts here through
+// src/launcher.ts, which turns on Node's compile cache first.
 
+import { realpathSync } from 'node:fs';
+import { resolve as resolvePath } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { type Io, isHookInvocation, main } from './cli.ts';
@@ -40,6 +43,22 @@ function confirm(question: string): Promise<boolean> {
   });
 }
 
+/**
+ * The script Node was started with (dist/ag-agent.mjs, or src/bin.ts when run
+ * from source), with symbolic links resolved. `hook print-config` writes it
+ * into the hook command, so it must name the launcher, not the bundle chunk
+ * this module is built into.
+ */
+function entryScript(): string {
+  const main = process.argv[1];
+  if (main === undefined || main === '') return fileURLToPath(import.meta.url);
+  try {
+    return realpathSync(main);
+  } catch {
+    return resolvePath(main);
+  }
+}
+
 const abort = new AbortController();
 process.once('SIGINT', () => abort.abort());
 process.once('SIGTERM', () => abort.abort());
@@ -52,7 +71,7 @@ const io: Io = {
   cwd: process.cwd(),
   interactive: process.stdin.isTTY === true && process.stderr.isTTY === true,
   confirm,
-  scriptPath: fileURLToPath(import.meta.url),
+  scriptPath: entryScript(),
   stdin: process.stdin,
   stdoutStream: process.stdout,
   signal: abort.signal,

@@ -152,7 +152,7 @@ Which files and flags are known, and which of them were verified against vendor 
 
 | Package | Version | License | Why |
 |---|---|---|---|
-| [actionguard-engine](../actionguard-engine/) | 0.1.0 (`file:../actionguard-engine`) | Apache-2.0 (rules CC-BY-4.0); bundles tldts (MIT) with Public Suffix List data (MPL-2.0) | `analyzeCommand`, `analyzeUrl`, `scanSecrets` and helpers. Pure TypeScript, no network. |
+| [actionguard-engine](../actionguard-engine/) | 0.1.1 (`link:../actionguard-engine`) | Apache-2.0 (rules CC-BY-4.0); bundles tldts (MIT) with Public Suffix List data (MPL-2.0) | `analyzeCommand`, `analyzeUrl`, `scanSecrets` and helpers. Pure TypeScript, no network. |
 
 No other runtime dependencies. The JSON / JSONC, TOML-subset, YAML-subset, front-matter and shell-word parsers and the MCP client and server are implemented in this repository to keep the attack surface small. Dev only: `typescript` 7.0.2, `esbuild` 0.28.2, `@types/node` 24.19.4. `pnpm audit --prod`: 0 vulnerabilities (2026-11-26).
 

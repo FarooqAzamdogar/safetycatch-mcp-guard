@@ -67,7 +67,7 @@ export function readTextCapped(path: string, maxBytes: number = MAX_FILE_BYTES):
   }
 }
 
-export function isFile(path: string): boolean {
+function isFile(path: string): boolean {
   try {
     return statSync(path).isFile();
   } catch {
@@ -197,7 +197,7 @@ export function expandPattern(
 }
 
 /** Directories never entered while searching a project. */
-export const DEFAULT_SKIP_DIRS: ReadonlySet<string> = new Set([
+const DEFAULT_SKIP_DIRS: ReadonlySet<string> = new Set([
   'node_modules',
   '.git',
   'dist',

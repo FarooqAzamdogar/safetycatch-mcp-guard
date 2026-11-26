@@ -231,6 +231,14 @@ describe('command line', () => {
     assert.equal(r.stderr, '');
   });
 
+  test('real process through the launcher: the hook command names the launcher, not the CLI module', () => {
+    const launcher = fileURLToPath(new URL('../src/launcher.ts', import.meta.url));
+    const r = spawnSync(process.execPath, [launcher, 'hook', 'print-config'], { encoding: 'utf8', env: { ...process.env, NODE_DISABLE_COMPILE_CACHE: '1' } });
+    assert.equal(r.status, 0);
+    const command = (JSON.parse(r.stdout) as { hooks: { PreToolUse: { hooks: { command: string }[] }[] } }).hooks.PreToolUse[0]?.hooks[0]?.command;
+    assert.equal(command, `node "${launcher.replace(/\\/g, '/')}" hook claude-pretooluse`);
+  });
+
   test('mcp without streams is a usage error (in-process)', async () => {
     assert.equal((await runCli(['mcp'])).code, 64);
   });

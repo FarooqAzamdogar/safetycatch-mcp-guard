@@ -39,7 +39,7 @@ export function findingText(f: AgentFinding): string {
   return lines.join('\n');
 }
 
-export function summaryLine(result: ScanResult): string {
+function summaryLine(result: ScanResult): string {
   const s = result.summary.bySeverity;
   return `${MSG.summary}: ${s.critical} critical, ${s.high} high, ${s.medium} medium, ${s.low} low`;
 }

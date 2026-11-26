@@ -350,10 +350,7 @@ function scanHidden(text: string, kind: TextKind): TextHit[] {
   return hits;
 }
 
-/** Hosts whose official MCP / API endpoints the engine's brand checks misjudge. */
-const KNOWN_GOOD_DOMAINS = new Set(['githubcopilot.com', 'github.com', 'githubusercontent.com', 'anthropic.com', 'claude.ai', 'claude.com', 'modelcontextprotocol.io']);
-
-export function engineLevel(level: string): RiskLevel | null {
+function engineLevel(level: string): RiskLevel | null {
   return level === 'medium' || level === 'high' || level === 'critical' ? level : null;
 }
 
@@ -367,16 +364,6 @@ export function checkUrl(url: string): { severity: RiskLevel; reason: string } |
   }
   const severity = engineLevel(verdict.level);
   if (severity === null) return null;
-  const host = typeof verdict.meta?.['host'] === 'string' ? (verdict.meta['host'] as string) : '';
-  if (host !== '') {
-    let domain = '';
-    try {
-      domain = engine().registrableDomain(host) ?? '';
-    } catch {
-      domain = '';
-    }
-    if (KNOWN_GOOD_DOMAINS.has(domain)) return null;
-  }
   const top = verdict.findings[0];
   return { severity, reason: top !== undefined ? sanitize(top.title, 120) : 'risky address' };
 }

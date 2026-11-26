@@ -29,8 +29,8 @@ export interface ParseLimits {
   maxNodes?: number;
 }
 
-export const DEFAULT_MAX_DEPTH = 64;
-export const DEFAULT_MAX_NODES = 500_000;
+const DEFAULT_MAX_DEPTH = 64;
+const DEFAULT_MAX_NODES = 500_000;
 
 export function newObject(): JsonObject {
   return Object.create(null) as JsonObject;

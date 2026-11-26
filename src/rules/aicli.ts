@@ -11,7 +11,7 @@
 
 import { effectiveWords, programName, splitCommands } from '../parsers/shell.ts';
 
-export interface FlagSpec {
+interface FlagSpec {
   flag: string;
   /** Required value (as the next word or after "="). Compared without quotes, case-insensitively. */
   value?: string;

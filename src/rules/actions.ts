@@ -98,11 +98,11 @@ const SECURITY_OFF: ReadonlyArray<readonly [RegExp, string]> = [
 // ------------------------------------------------------------------ agent configuration and persistence
 
 /** Files that control an agent: settings, hooks, MCP server lists, and this tool's seal. */
-export const AGENT_CONFIG_RE =
+const AGENT_CONFIG_RE =
   /(?:\.claude\/(?:settings(?:\.local)?\.json|hooks\/|\.credentials\.json)|(?:^|[\s/"'=<>:])\.claude\.json\b|(?:^|[\s/"'=<>:])\.mcp\.json\b|\.cursor\/(?:mcp|hooks|cli-config|cli)\.json|\.vscode\/(?:mcp|settings)\.json|claude_desktop_config\.json|\.codex\/(?:config\.toml|hooks\.json)|\.gemini\/settings\.json|\.codeium\/windsurf\/mcp_config\.json|\.devin\/mcp_config(?:\.local)?\.json|\.config\/devin\/mcp_config\.json|\.kiro\/settings\/mcp\.json|\.copilot\/mcp-config\.json|\.actionguard\/|agent-seal\.json|managed-settings\.json|managed-mcp\.json)/;
 
 /** Places that run code automatically. */
-export const PERSISTENCE_PATH_RE =
+const PERSISTENCE_PATH_RE =
   /(?:(?:^|[\s/"'=<>:])\.(?:bashrc|bash_profile|bash_login|zshrc|zprofile|zshenv|zlogin|profile|kshrc)\b|\.config\/fish\/config\.fish|microsoft\.powershell_profile\.ps1|\/profile\.ps1\b|\.ssh\/authorized_keys|\.ssh\/rc\b|\/etc\/(?:cron\.[a-z]{1,10}\/|crontab\b|profile\b|profile\.d\/|rc\.local|systemd\/system\/|init\.d\/|ld\.so\.preload|sudoers)|library\/launch(?:agents|daemons)\/|\.config\/(?:systemd\/user\/|autostart\/)|\/start menu\/programs\/startup\/|\.git\/hooks\/)/;
 
 const PERSISTENCE_CMD: ReadonlyArray<readonly [RegExp, string]> = [
@@ -134,7 +134,7 @@ function redirectTargets(lower: string): string[] {
 }
 
 /** Lower-case, "/" separators, "~" for home. */
-export function normalizePath(path: string): string {
+function normalizePath(path: string): string {
   return foldHome(path.replace(/\\/g, '/')).toLowerCase();
 }
 

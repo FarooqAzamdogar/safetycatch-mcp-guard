@@ -7,7 +7,7 @@
 
 import type { RiskLevel } from './types.ts';
 
-export const LEVEL_RANK: Readonly<Record<RiskLevel, number>> = { safe: 0, low: 1, medium: 2, high: 3, critical: 4 };
+const LEVEL_RANK: Readonly<Record<RiskLevel, number>> = { safe: 0, low: 1, medium: 2, high: 3, critical: 4 };
 
 /** Negative when `a` is less severe than `b`, zero when equal, positive when more severe. */
 export function compareLevels(a: RiskLevel, b: RiskLevel): number {

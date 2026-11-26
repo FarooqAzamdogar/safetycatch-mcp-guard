@@ -21,7 +21,7 @@ import type { AgentId, DiscoveredFile, FileKind, McpServer, ProbeRecord, RiskLev
 import { MAX_STATE_FILE_BYTES, readTextCapped, sha256Hex } from './util/fs.ts';
 import { sanitize } from './util/text.ts';
 
-export interface SealFileEntry {
+interface SealFileEntry {
   sha256: string;
   size: number;
   agent: AgentId;
@@ -30,7 +30,7 @@ export interface SealFileEntry {
   path: string;
 }
 
-export interface SealServerEntry {
+interface SealServerEntry {
   name: string;
   /** Display path of the defining file. */
   file: string;
@@ -255,7 +255,7 @@ export function checkIntegrity(seal: Seal, key: string | undefined, expectDigest
 
 // ------------------------------------------------------------------ comparison
 
-export type ChangeKind = 'file-added' | 'file-removed' | 'file-changed' | 'server-added' | 'server-removed' | 'server-changed' | 'tool-added' | 'tool-removed' | 'tool-changed' | 'instructions-changed' | 'probe-failed';
+type ChangeKind = 'file-added' | 'file-removed' | 'file-changed' | 'server-added' | 'server-removed' | 'server-changed' | 'tool-added' | 'tool-removed' | 'tool-changed' | 'instructions-changed' | 'probe-failed';
 
 export interface Change {
   kind: ChangeKind;

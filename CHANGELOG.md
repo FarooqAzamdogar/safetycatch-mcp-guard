@@ -8,6 +8,12 @@ All notable changes to this project are documented in this file. The format is b
 
 - Switched from npm to pnpm 11 (`packageManager: pnpm@11.29.0`, `pnpm-lock.yaml`). pnpm keeps one shared copy of each package on disk and hard-links it into every project, which cut the suite's dependency footprint on a development PC. pnpm 11 is used because it is plain JavaScript; pnpm 12 ships an unsigned native executable. Dependency install scripts are not allowed to run (`pnpm-workspace.yaml`). Package scripts chain with `node --run`. The engine is now linked live (`link:../actionguard-engine`) instead of copied.
 - CI uses `pnpm/action-setup` and current pinned versions of `actions/checkout` and `actions/setup-node`.
+- Faster hook: `dist/ag-agent.mjs` is now a tiny launcher that turns on Node's compile cache and then loads the CLI, which is built into its own chunk. On the development laptop this saves about 4 ms per file-tool call and about 12 ms per shell-command call. The engine stays a lazily loaded chunk, which still saves about 18 ms per file-tool call (`docs/PERFORMANCE.md`).
+- Requires actionguard-engine 0.1.1. The local allow-list for official GitHub, Anthropic and MCP hosts (`githubcopilot.com` and others) is removed: the engine no longer misjudges these addresses.
+
+### Removed
+
+- Unused code: the `engineLoaded` helper and 28 exports that were only used inside their own module. `noUnusedLocals` and `noUnusedParameters` are now on, and `pnpm run knip` (Knip, run in CI on Linux) checks for unused files, exports and dependencies.
 
 ## [0.1.0] - 2026-11-26
 

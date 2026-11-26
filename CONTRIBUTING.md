@@ -17,8 +17,9 @@ pnpm run check            # typecheck + tests + build; must pass before a pull r
 |---|---|
 | `pnpm run typecheck` | `tsc --noEmit` (strict, `erasableSyntaxOnly`) |
 | `pnpm test` | `node --test "test/**/*.test.ts"` directly on TypeScript |
-| `pnpm run build` | bundles `dist/ag-agent.mjs` (plus a lazily loaded engine chunk) with esbuild |
+| `pnpm run build` | bundles `dist/ag-agent.mjs` (a small launcher that turns on Node's compile cache, plus the CLI chunk and a lazily loaded engine chunk) with esbuild |
 | `pnpm run check` | all three |
+| `pnpm run knip` | lists unused files, exports and dependencies with [Knip](https://knip.dev) (fetched by `pnpm dlx`, not a dependency; CI runs it on Linux) |
 | `pnpm run docs` | regenerates `docs/RULES.md` and `docs/SUPPORTED_AGENTS.md` |
 | `pnpm run check:ascii` | lists non-ASCII characters in `src`, `test` and `scripts` |
 | `npm start -- scan` | runs the CLI from source |
@@ -35,6 +36,7 @@ src/probe.ts     opt-in MCP client (lists tools, never calls one)
 src/hook/        Claude Code PreToolUse hook
 src/mcp/         the "ag-agent mcp" server
 src/report.ts    text, JSON and SARIF output
+src/launcher.ts  entry of the built command: turns on the compile cache, then loads src/bin.ts
 src/cli.ts       command line; src/messages.ts holds every user-facing string
 test/            tests; helpers.ts builds fixtures in temporary folders
 ```

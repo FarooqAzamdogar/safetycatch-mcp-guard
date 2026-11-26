@@ -30,7 +30,7 @@ export interface ScanOptions extends LocationOptions {
 }
 
 /** Turn a rule hit into a finding with the catalog's plain-language text. */
-export function makeFinding(file: Pick<DiscoveredFile, 'display' | 'agent' | 'scope'>, raw: RawFinding): AgentFinding {
+function makeFinding(file: Pick<DiscoveredFile, 'display' | 'agent' | 'scope'>, raw: RawFinding): AgentFinding {
   const rule = getRule(raw.ruleId);
   const finding: AgentFinding = {
     ruleId: rule.id,
@@ -154,7 +154,7 @@ function dedupe(raw: RawFinding[]): RawFinding[] {
   return out;
 }
 
-export function summarize(files: number, servers: number, findings: readonly AgentFinding[]): ScanSummary {
+function summarize(files: number, servers: number, findings: readonly AgentFinding[]): ScanSummary {
   const bySeverity: Record<RiskLevel, number> = { safe: 0, low: 0, medium: 0, high: 0, critical: 0 };
   let level: RiskLevel = 'safe';
   for (const f of findings) {

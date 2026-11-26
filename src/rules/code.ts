@@ -18,7 +18,7 @@ import type { RawFinding } from './mcp.ts';
 type Out = RawFinding[];
 
 /** npm scripts that run by themselves during install, publish or uninstall. */
-export const LIFECYCLE_SCRIPTS = new Set(['preinstall', 'install', 'postinstall', 'prepare', 'prepublish', 'prepublishOnly', 'prepack', 'postpack', 'preuninstall', 'uninstall', 'postuninstall', 'dependencies']);
+const LIFECYCLE_SCRIPTS = new Set(['preinstall', 'install', 'postinstall', 'prepare', 'prepublish', 'prepublishOnly', 'prepack', 'postpack', 'preuninstall', 'uninstall', 'postuninstall', 'dependencies']);
 
 const SCRIPT_RUNNERS = new Set(['node', 'bun', 'deno', 'tsx', 'ts-node', 'python', 'python3', 'py', 'sh', 'bash', 'zsh', 'pwsh', 'powershell', 'ruby', 'perl']);
 const MAX_REFERENCED_BYTES = 512 * 1024;
