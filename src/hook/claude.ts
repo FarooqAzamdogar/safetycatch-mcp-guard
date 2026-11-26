@@ -205,7 +205,10 @@ export function hookNeedsEngine(stdinText: string): boolean {
 export function decide(input: JsonObject, options: HookOptions = {}): HookDecision {
   const toolName = getString(input, 'tool_name') ?? '';
   const toolInput = getObject(input, 'tool_input') ?? (Object.create(null) as JsonObject);
-  const findings = inspectToolCall(toolName, toolInput).sort((a, b) => RANK[b.severity] - RANK[a.severity]);
+  // Worst first. On a tie, a specific finding ("sends secrets to the network") goes before the
+  // generic engine verdict ("dangerous shell command"), so the reason shown names the actual problem.
+  const specific = (f: HookFinding): number => (f.ruleId === 'act.command.dangerous' ? 0 : 1);
+  const findings = inspectToolCall(toolName, toolInput).sort((a, b) => RANK[b.severity] - RANK[a.severity] || specific(b) - specific(a));
   const worst = findings[0]?.severity ?? 'safe';
   if (RANK[worst] >= RANK.high) {
     const decision = options.onHigh === 'ask' ? 'ask' : 'deny';
