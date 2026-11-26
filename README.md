@@ -28,8 +28,8 @@ It is part of the [ActionGuard](../README.md) suite and uses the shared [actiong
 
 ```bash
 # from the ActionGuard workspace (both folders side by side)
-cd actionguard-engine && npm ci && npm run build
-cd ../actionguard-agent && npm ci && npm run build
+cd actionguard-engine && pnpm install --frozen-lockfile && pnpm run build
+cd ../actionguard-agent && pnpm install --frozen-lockfile && pnpm run build
 
 node dist/ag-agent.mjs help          # or: npm link, then "ag-agent help"
 ```
@@ -154,14 +154,14 @@ Which files and flags are known, and which of them were verified against vendor 
 |---|---|---|---|
 | [actionguard-engine](../actionguard-engine/) | 0.1.0 (`file:../actionguard-engine`) | Apache-2.0 (rules CC-BY-4.0); bundles tldts (MIT) with Public Suffix List data (MPL-2.0) | `analyzeCommand`, `analyzeUrl`, `scanSecrets` and helpers. Pure TypeScript, no network. |
 
-No other runtime dependencies. The JSON / JSONC, TOML-subset, YAML-subset, front-matter and shell-word parsers and the MCP client and server are implemented in this repository to keep the attack surface small. Dev only: `typescript` 7.0.2, `esbuild` 0.28.2, `@types/node` 24.19.4. `npm audit --omit=dev`: 0 vulnerabilities (2026-11-26).
+No other runtime dependencies. The JSON / JSONC, TOML-subset, YAML-subset, front-matter and shell-word parsers and the MCP client and server are implemented in this repository to keep the attack surface small. Dev only: `typescript` 7.0.2, `esbuild` 0.28.2, `@types/node` 24.19.4. `pnpm audit --prod`: 0 vulnerabilities (2026-11-26).
 
 ## Development
 
 ```bash
-npm run check        # typecheck + tests + build
-npm test             # node --test on the TypeScript sources
-npm run docs         # regenerate docs/RULES.md and docs/SUPPORTED_AGENTS.md
+pnpm run check        # typecheck + tests + build
+pnpm test             # node --test on the TypeScript sources
+pnpm run docs         # regenerate docs/RULES.md and docs/SUPPORTED_AGENTS.md
 ```
 
 The test suite has 736 tests (2026-11-26): parser robustness, one generated discovery test per known file location, a positive and a negative case for each of the 66 rules, seal / verify round trips including a rug-pull simulation against a fake MCP server, the hook protocol (allow, block, malformed input, fail closed), the MCP handshake in both protocol eras, SARIF shape, and hostile-input and timing cases. All fixtures are synthetic and live in temporary folders; tests never read or change real agent configuration.

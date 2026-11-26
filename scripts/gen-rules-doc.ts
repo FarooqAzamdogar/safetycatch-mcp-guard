@@ -1,7 +1,7 @@
 // Copyright 2026 The ActionGuard Authors
 // SPDX-License-Identifier: Apache-2.0
 //
-// Generate docs/RULES.md from the rule catalog:  npm run docs:rules
+// Generate docs/RULES.md from the rule catalog:  pnpm run docs:rules
 // A test compares the file with this output, so the document cannot drift.
 
 import { writeFileSync } from 'node:fs';
@@ -28,7 +28,7 @@ export function renderRulesDoc(): string {
   const out: string[] = [
     '# Rules',
     '',
-    '<!-- Generated from src/rules/catalog.ts by "npm run docs:rules". Do not edit by hand. -->',
+    '<!-- Generated from src/rules/catalog.ts by "pnpm run docs:rules". Do not edit by hand. -->',
     '',
     `actionguard-agent has ${RULES.length} rules. Each one is declarative data in \`src/rules/catalog.ts\`: an id, a severity, a plain-language title, an explanation, fix advice and the places where it applies. Detection code refers to rules only by id.`,
     '',
@@ -43,7 +43,7 @@ export function renderRulesDoc(): string {
     '1. Add an entry to `RULES` in `src/rules/catalog.ts` (id, severity, category, title, explanation, fix, surfaces). Write for a non-expert: what was seen, why it is risky, what to do.',
     '2. Report it from the detection code in `src/rules/` with `{ ruleId, evidence, note }`. Evidence must go through `evidence()` so it is sanitised and redacted.',
     '3. Add one positive and one negative case to `test/rule-cases.ts`. Build attack-like samples at run time (`arm()`, `tags()`, `cp()`); never type them into a file.',
-    '4. Run `npm run docs:rules` and `npm run check`.',
+    '4. Run `pnpm run docs:rules` and `pnpm run check`.',
     '',
     'Regular expressions must be bounded (no nested unbounded quantifiers) and run on capped input.',
     '',

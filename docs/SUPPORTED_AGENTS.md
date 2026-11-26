@@ -1,6 +1,6 @@
 # Supported agents, file locations and flags
 
-<!-- Generated from src/agents/registry.ts and src/rules/aicli.ts by "npm run docs:agents". Do not edit by hand. -->
+<!-- Generated from src/agents/registry.ts and src/rules/aicli.ts by "pnpm run docs:agents". Do not edit by hand. -->
 
 This page lists every file `ag-agent` looks for and every AI CLI flag it knows, and says for each one whether it was **verified** against the vendor's official documentation on **2026-11-26** (with the link that was read) or is **unverified** (taken from older documentation or common practice; treat it as best effort).
 
@@ -235,4 +235,4 @@ The Claude Code PreToolUse hook contract (input fields, exit codes, decision JSO
 
 ## How to re-verify
 
-Open the linked page, compare the path or flag, and update `verified`, `source` and `note` in `src/agents/registry.ts` or `src/rules/aicli.ts`. Then run `npm run docs:agents`. A generic test creates a sample file for every entry and checks that it is discovered.
+Open the linked page, compare the path or flag, and update `verified`, `source` and `note` in `src/agents/registry.ts` or `src/rules/aicli.ts`. Then run `pnpm run docs:agents`. A generic test creates a sample file for every entry and checks that it is discovered.

@@ -4,7 +4,7 @@
 // The rule catalog: every check this tool can report, as declarative data.
 // Detection code refers to rules by id; titles, explanations and fix advice
 // live only here. docs/RULES.md is generated from this file
-// (npm run docs:rules) and a test fails when the two drift apart.
+// (pnpm run docs:rules) and a test fails when the two drift apart.
 
 import type { RiskLevel } from '../types.ts';
 

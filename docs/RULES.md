@@ -1,6 +1,6 @@
 # Rules
 
-<!-- Generated from src/rules/catalog.ts by "npm run docs:rules". Do not edit by hand. -->
+<!-- Generated from src/rules/catalog.ts by "pnpm run docs:rules". Do not edit by hand. -->
 
 actionguard-agent has 66 rules. Each one is declarative data in `src/rules/catalog.ts`: an id, a severity, a plain-language title, an explanation, fix advice and the places where it applies. Detection code refers to rules only by id.
 
@@ -15,7 +15,7 @@ Exit codes: `scan` exits 1 when the worst finding is `medium` and 2 when it is `
 1. Add an entry to `RULES` in `src/rules/catalog.ts` (id, severity, category, title, explanation, fix, surfaces). Write for a non-expert: what was seen, why it is risky, what to do.
 2. Report it from the detection code in `src/rules/` with `{ ruleId, evidence, note }`. Evidence must go through `evidence()` so it is sanitised and redacted.
 3. Add one positive and one negative case to `test/rule-cases.ts`. Build attack-like samples at run time (`arm()`, `tags()`, `cp()`); never type them into a file.
-4. Run `npm run docs:rules` and `npm run check`.
+4. Run `pnpm run docs:rules` and `pnpm run check`.
 
 Regular expressions must be bounded (no nested unbounded quantifiers) and run on capped input.
 

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // Generate docs/SUPPORTED_AGENTS.md from the registry and the AI CLI flag
-// table:  npm run docs:agents
+// table:  pnpm run docs:agents
 // A test compares the file with this output, so the document cannot drift.
 
 import { writeFileSync } from 'node:fs';
@@ -26,7 +26,7 @@ export function renderAgentsDoc(): string {
   const out: string[] = [
     '# Supported agents, file locations and flags',
     '',
-    '<!-- Generated from src/agents/registry.ts and src/rules/aicli.ts by "npm run docs:agents". Do not edit by hand. -->',
+    '<!-- Generated from src/agents/registry.ts and src/rules/aicli.ts by "pnpm run docs:agents". Do not edit by hand. -->',
     '',
     'This page lists every file `ag-agent` looks for and every AI CLI flag it knows, and says for each one whether it was **verified** against the vendor\'s official documentation on **2026-11-26** (with the link that was read) or is **unverified** (taken from older documentation or common practice; treat it as best effort).',
     '',
@@ -77,7 +77,7 @@ export function renderAgentsDoc(): string {
     '',
     '## How to re-verify',
     '',
-    'Open the linked page, compare the path or flag, and update `verified`, `source` and `note` in `src/agents/registry.ts` or `src/rules/aicli.ts`. Then run `npm run docs:agents`. A generic test creates a sample file for every entry and checks that it is discovered.',
+    'Open the linked page, compare the path or flag, and update `verified`, `source` and `note` in `src/agents/registry.ts` or `src/rules/aicli.ts`. Then run `pnpm run docs:agents`. A generic test creates a sample file for every entry and checks that it is discovered.',
     '',
   );
   return out.join('\n');

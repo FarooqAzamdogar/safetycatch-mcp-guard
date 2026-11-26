@@ -6,7 +6,7 @@ Hook coverage is **Claude Code only** for now (see [ROADMAP.md](../ROADMAP.md) f
 
 ## Install
 
-1. Build the tool (`npm run build`) or install it so that `ag-agent` is on your `PATH`.
+1. Build the tool (`pnpm run build`) or install it so that `ag-agent` is on your `PATH`.
 2. Print the settings snippet:
 
    ```bash
@@ -118,7 +118,7 @@ The hook is a new Node.js process per tool call. To keep that cheap the engine i
 Put a hook input into a file and pipe it in (do not pass commands as arguments):
 
 ```bash
-printf '%s' '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"npm test"}}' > in.json
+printf '%s' '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"pnpm test"}}' > in.json
 node dist/ag-agent.mjs hook claude-pretooluse < in.json; echo "exit: $?"
 ```
 

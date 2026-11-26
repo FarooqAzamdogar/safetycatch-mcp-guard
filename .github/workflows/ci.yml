@@ -9,7 +9,7 @@ permissions:
 
 # Assumption: actionguard-engine lives in a sibling repository of the same
 # owner. Both are checked out side by side so that the dependency
-# "file:../actionguard-engine" resolves, and the engine is built first.
+# "link:../actionguard-engine" resolves, and the engine is built first.
 jobs:
   check:
     name: Node ${{ matrix.node }} on ${{ matrix.os }}
@@ -20,33 +20,36 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         node: [22, 24]
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: actionguard-agent
           persist-credentials: false
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ github.repository_owner }}/actionguard-engine
           path: actionguard-engine
           persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: actionguard-agent/package.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ matrix.node }}
-          cache: npm
+          cache: pnpm
           cache-dependency-path: |
-            actionguard-agent/package-lock.json
-            actionguard-engine/package-lock.json
+            actionguard-agent/pnpm-lock.yaml
+            actionguard-engine/pnpm-lock.yaml
       - name: Build the engine
         working-directory: actionguard-engine
         run: |
-          npm ci
-          npm run build
+          pnpm install --frozen-lockfile
+          pnpm run build
       - name: Install
         working-directory: actionguard-agent
-        run: npm ci
+        run: pnpm install --frozen-lockfile
       - name: Check (typecheck, tests, build)
         working-directory: actionguard-agent
-        run: npm run check
+        run: pnpm run check
       - name: Audit runtime dependencies
         working-directory: actionguard-agent
-        run: npm audit --omit=dev
+        run: pnpm audit --prod

@@ -47,12 +47,12 @@ describe('rule catalog', () => {
 
   test('docs/SUPPORTED_AGENTS.md is generated from the registry and up to date', () => {
     const onDisk = readFileSync(fileURLToPath(new URL('../docs/SUPPORTED_AGENTS.md', import.meta.url)), 'utf8').replace(/\r\n/g, '\n');
-    assert.equal(onDisk, renderAgentsDoc(), 'run "npm run docs:agents"');
+    assert.equal(onDisk, renderAgentsDoc(), 'run "pnpm run docs:agents"');
   });
 
   test('docs/RULES.md is generated from the catalog and up to date', () => {
     const onDisk = readFileSync(fileURLToPath(new URL('../docs/RULES.md', import.meta.url)), 'utf8').replace(/\r\n/g, '\n');
-    assert.equal(onDisk, renderRulesDoc(), 'run "npm run docs:rules"');
+    assert.equal(onDisk, renderRulesDoc(), 'run "pnpm run docs:rules"');
   });
 });
 

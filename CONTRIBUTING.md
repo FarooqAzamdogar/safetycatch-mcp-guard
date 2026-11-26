@@ -8,19 +8,19 @@ Requirements: Node.js 22.18 or newer. No native build tools are needed.
 
 ```bash
 # both repositories side by side
-cd actionguard-engine && npm ci && npm run build
-cd ../actionguard-agent && npm ci
-npm run check            # typecheck + tests + build; must pass before a pull request
+cd actionguard-engine && pnpm install --frozen-lockfile && pnpm run build
+cd ../actionguard-agent && pnpm install --frozen-lockfile
+pnpm run check            # typecheck + tests + build; must pass before a pull request
 ```
 
 | Script | What it does |
 |---|---|
-| `npm run typecheck` | `tsc --noEmit` (strict, `erasableSyntaxOnly`) |
-| `npm test` | `node --test "test/**/*.test.ts"` directly on TypeScript |
-| `npm run build` | bundles `dist/ag-agent.mjs` (plus a lazily loaded engine chunk) with esbuild |
-| `npm run check` | all three |
-| `npm run docs` | regenerates `docs/RULES.md` and `docs/SUPPORTED_AGENTS.md` |
-| `npm run check:ascii` | lists non-ASCII characters in `src`, `test` and `scripts` |
+| `pnpm run typecheck` | `tsc --noEmit` (strict, `erasableSyntaxOnly`) |
+| `pnpm test` | `node --test "test/**/*.test.ts"` directly on TypeScript |
+| `pnpm run build` | bundles `dist/ag-agent.mjs` (plus a lazily loaded engine chunk) with esbuild |
+| `pnpm run check` | all three |
+| `pnpm run docs` | regenerates `docs/RULES.md` and `docs/SUPPORTED_AGENTS.md` |
+| `pnpm run check:ascii` | lists non-ASCII characters in `src`, `test` and `scripts` |
 | `npm start -- scan` | runs the CLI from source |
 
 ## Layout
@@ -44,13 +44,13 @@ test/            tests; helpers.ts builds fixtures in temporary folders
 1. Add the rule to `RULES` in `src/rules/catalog.ts`: id, severity, category, a plain-language title, an explanation a non-expert can follow, fix advice, and where it applies.
 2. Report it from detection code with `{ ruleId, evidence, note }`. Evidence must go through `evidence()` (sanitised and redacted).
 3. Add **one positive and one negative case** to `test/rule-cases.ts`. A test fails when a rule has no cases.
-4. `npm run docs && npm run check`.
+4. `pnpm run docs && pnpm run check`.
 
 ## Adding or re-verifying a file location or a CLI flag
 
 1. Read the vendor's current documentation.
 2. Add or update the entry in `src/agents/registry.ts` (or `src/rules/aicli.ts`) with `verified`, the `source` URL and a `note`. Do not mark something verified from memory.
-3. `npm run docs`. A generic test creates a sample file for every registry entry and checks that it is discovered.
+3. `pnpm run docs`. A generic test creates a sample file for every registry entry and checks that it is discovered.
 
 ## Adding a language for injection phrasing
 
