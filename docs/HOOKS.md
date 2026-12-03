@@ -46,7 +46,7 @@ The snippet looks like this (the command is the path of the script that printed 
 | `Write`, `Edit`, `MultiEdit`, `NotebookEdit` | agent settings, hooks, MCP server lists, the SafetyCatch seal, shell profiles, `authorized_keys`, git hooks, launch agents; and hidden Unicode or prompt-injection phrasing written into instruction files (`CLAUDE.md`, `AGENTS.md`, rules, skills) | blocked |
 | `WebFetch` | `analyzeUrl` on the address; secrets in the address or prompt | blocked when high, asked when medium |
 | `WebSearch` | secrets in the query | blocked |
-| `mcp__*` | secrets in the tool input; look-alike addresses in the input | blocked |
+| `mcp__*` | secrets in the tool input; look-alike addresses in the input; shell commands under command-like argument names (`command`, `cmd`, `shell_command`, `commandline`, `script`, `args`) get the same checks as `Bash` | blocked (high), asked (medium) |
 | anything else | nothing | allowed |
 
 Rule ids, explanations and fix advice are in [RULES.md](RULES.md) (category "Live actions").

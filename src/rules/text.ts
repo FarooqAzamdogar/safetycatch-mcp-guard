@@ -371,12 +371,9 @@ export function checkUrl(url: string): { severity: RiskLevel; reason: string } |
 /** Check a command line with the engine. Returns null below medium. */
 export function checkCommand(command: string): { severity: RiskLevel; reason: string; ruleIds: string[] } | null {
   if (command.trim().length === 0) return null;
-  let verdict;
-  try {
-    verdict = engine().analyzeCommand(command);
-  } catch {
-    return null;
-  }
+  // No try/catch: a command the engine could not check must surface as an error ("could not check"), which the
+  // hook turns into a block, never as a silent "nothing found".
+  const verdict = engine().analyzeCommand(command);
   const severity = engineLevel(verdict.level);
   if (severity === null) return null;
   const top = verdict.findings[0];

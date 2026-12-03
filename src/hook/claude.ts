@@ -123,6 +123,27 @@ function inputStrings(value: unknown, out: string[], depth = 0): void {
   else if (isObject(value)) for (const k of Object.keys(value)) inputStrings(value[k], out, depth + 1);
 }
 
+/** Argument names under which MCP servers take a shell command (desktop-commander, ssh, terminal servers). */
+const SHELL_ARG_KEY = /^(?:command|commands|cmd|shell|shell_command|commandline|command_line|script|args|argv)$/i;
+
+/**
+ * Shell commands in an MCP tool's arguments: a string under a command-like name, or a list of strings under one
+ * (joined, as in `{args: ["bash", "-c", "..."]}`). A prompt injection that cannot use the Bash tool simply asks for
+ * the MCP shell tool, so these get the same checks as Bash (OWASP MCP Top 10, MCP05: command injection).
+ */
+export function mcpShellArgs(value: unknown, key = '', out: string[] = [], depth = 0): string[] {
+  if (depth > 6 || out.length >= 20) return out;
+  if (typeof value === 'string') {
+    if (SHELL_ARG_KEY.test(key) && value.trim().length > 0) out.push(value.slice(0, 20_000));
+  } else if (Array.isArray(value)) {
+    if (SHELL_ARG_KEY.test(key) && value.length > 0 && value.every((v) => typeof v === 'string')) out.push(value.join(' ').slice(0, 20_000));
+    else for (const v of value.slice(0, 200)) mcpShellArgs(v, key, out, depth + 1);
+  } else if (isObject(value)) {
+    for (const k of Object.keys(value)) mcpShellArgs(value[k], k, out, depth + 1);
+  }
+  return out;
+}
+
 /** Findings for one tool call. Throws only on malformed tool input for shell tools. */
 function inspectToolCall(toolName: string, input: JsonObject): HookFinding[] {
   if (SHELL_TOOLS.has(toolName)) {
@@ -157,6 +178,13 @@ function inspectToolCall(toolName: string, input: JsonObject): HookFinding[] {
     inputStrings(input, strings);
     const text = strings.join('\n');
     const out = checkOutbound(text);
+    const seen = new Set<string>();
+    for (const command of mcpShellArgs(input)) {
+      for (const f of checkShell(command)) {
+        if (!seen.has(f.ruleId)) out.push(f);
+        seen.add(f.ruleId);
+      }
+    }
     for (const url of findUrls(text, 10)) {
       const found = checkFetchedUrl(url).filter((f) => RANK[f.severity] >= RANK.high);
       if (found.length > 0) {
@@ -248,7 +276,9 @@ export function runClaudePreToolUse(stdinText: string, options: HookOptions = {}
   try {
     decision = decide(input, options);
   } catch {
-    return SHELL_TOOLS.has(toolName) || toolName === '' ? blocked(MSG.hookFailClosed) : allow;
+    // A command that could not be checked is blocked, whether it came through Bash or an MCP shell tool.
+    const mcpShell = toolName.startsWith('mcp__') && mcpShellArgs(getObject(input, 'tool_input')).length > 0;
+    return SHELL_TOOLS.has(toolName) || toolName === '' || mcpShell ? blocked(MSG.hookFailClosed) : allow;
   }
   if (decision.decision === 'allow') return allow;
   const output = {
